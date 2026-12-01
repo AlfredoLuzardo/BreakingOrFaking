@@ -26,7 +26,7 @@ public class InfoBookView : DocumentView, IPointerClickHandler
 
     private void Awake()
     {
-        closeButton.onClick.AddListener(Close);
+        closeButton.onClick.AddListener(CloseBook);
     }
 
     public override bool CanShow(DocumentData data)
@@ -100,6 +100,7 @@ public class InfoBookView : DocumentView, IPointerClickHandler
         }
 
         isOpen = true;
+        SoundPlayer.PlayBookOpen();
         ((RectTransform)transform).sizeDelta = openSize;
         cover.SetActive(false);
         openPages.gameObject.SetActive(true);
@@ -110,6 +111,12 @@ public class InfoBookView : DocumentView, IPointerClickHandler
         }
 
         ShowCurrentPage();
+    }
+
+    private void CloseBook()
+    {
+        SoundPlayer.PlayBookClose();
+        Close();
     }
 
     private void Close()
@@ -139,6 +146,7 @@ public class InfoBookView : DocumentView, IPointerClickHandler
         }
 
         pageIndex = index;
+        SoundPlayer.PlayPageTurn();
         ShowCurrentPage();
     }
 

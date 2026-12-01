@@ -82,6 +82,7 @@ public class ArticleView : DocumentView
         }
 
         pageIndex = index;
+        SoundPlayer.PlayPageTurn();
         ShowCurrentPage();
     }
 
