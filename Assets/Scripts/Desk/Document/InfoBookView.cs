@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -14,16 +15,18 @@ public class InfoBookView : DocumentView, IPointerClickHandler
     [SerializeField] private Vector2 closedSize = new Vector2(220f, 300f);
     [SerializeField] private Vector2 openSize = new Vector2(600f, 700f);
 
+    private readonly List<Page> pages = new List<Page>();
     private InfoBookData book;
     private PageNavigation pageNavigation;
     private int pageIndex;
     private bool isOpen;
 
-    private int PageCount => book != null ? book.Pages.Count : 0;
+    public bool HasPages => pages.Count > 0;
+    private int PageCount => pages.Count;
 
     private void Awake()
     {
-        closeButton.onClick.AddListener(Close);
+        closeButton.onClick.AddListener(CloseBook);
     }
 
     public override bool CanShow(DocumentData data)
@@ -33,10 +36,52 @@ public class InfoBookView : DocumentView, IPointerClickHandler
 
     public override void Show(DocumentData data)
     {
-        book = data as InfoBookData;
+        Show(data as InfoBookData, null);
+    }
+
+    public void Show(InfoBookData data, IEnumerable<StoryCase> cases)
+    {
+        book = data;
+        BuildPages(cases);
         pageIndex = 0;
         coverTitle.text = book != null ? book.Title : string.Empty;
         Close();
+    }
+
+    // Merges each case's info into pages, one page per heading, in the order headings first appear.
+    private void BuildPages(IEnumerable<StoryCase> cases)
+    {
+        pages.Clear();
+        if (cases == null)
+        {
+            return;
+        }
+
+        foreach (StoryCase storyCase in cases)
+        {
+            InfoPage info = storyCase != null ? storyCase.Info : null;
+            if (info == null)
+            {
+                continue;
+            }
+
+            Page page = pages.Find(candidate => candidate.Heading == info.Heading);
+            if (page == null)
+            {
+                page = new Page(info.Heading);
+                pages.Add(page);
+            }
+
+            foreach (string fact in info.Facts)
+            {
+                if (!string.IsNullOrWhiteSpace(fact) && !page.Facts.Contains(fact))
+                {
+                    page.Facts.Add(fact);
+                }
+            }
+        }
+
+        pages.RemoveAll(page => page.Facts.Count == 0);
     }
 
     public void OnPointerClick(PointerEventData eventData)
@@ -55,6 +100,7 @@ public class InfoBookView : DocumentView, IPointerClickHandler
         }
 
         isOpen = true;
+        SoundPlayer.PlayBookOpen();
         ((RectTransform)transform).sizeDelta = openSize;
         cover.SetActive(false);
         openPages.gameObject.SetActive(true);
@@ -65,6 +111,12 @@ public class InfoBookView : DocumentView, IPointerClickHandler
         }
 
         ShowCurrentPage();
+    }
+
+    private void CloseBook()
+    {
+        SoundPlayer.PlayBookClose();
+        Close();
     }
 
     private void Close()
@@ -94,6 +146,7 @@ public class InfoBookView : DocumentView, IPointerClickHandler
         }
 
         pageIndex = index;
+        SoundPlayer.PlayPageTurn();
         ShowCurrentPage();
     }
 
@@ -107,7 +160,7 @@ public class InfoBookView : DocumentView, IPointerClickHandler
             return;
         }
 
-        InfoPage page = book.Pages[pageIndex];
+        Page page = pages[pageIndex];
         if (!string.IsNullOrWhiteSpace(page.Heading))
         {
             AddText(page.Heading, SectionStyle.Header, pageContent);
@@ -115,10 +168,18 @@ public class InfoBookView : DocumentView, IPointerClickHandler
 
         foreach (string fact in page.Facts)
         {
-            if (!string.IsNullOrWhiteSpace(fact))
-            {
-                AddText($"• {fact}", SectionStyle.Body, pageContent);
-            }
+            AddText($"• {fact}", SectionStyle.Body, pageContent);
         }
+    }
+
+    private class Page
+    {
+        public Page(string heading)
+        {
+            Heading = heading;
+        }
+
+        public string Heading { get; }
+        public List<string> Facts { get; } = new List<string>();
     }
 }

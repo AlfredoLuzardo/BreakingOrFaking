@@ -15,3 +15,7 @@ MonoBehaviour:
   article: {fileID: 11400000, guid: 22f4ac3735824ea592df3ad0698d7932, type: 2}
   evidence: []
   isTrue: 0
+  info:
+    heading: Culture and community
+    facts:
+    - 'Riverside Museum: first public day is November 14. November 7 is a staff-only rehearsal. Director: Elena Park.'

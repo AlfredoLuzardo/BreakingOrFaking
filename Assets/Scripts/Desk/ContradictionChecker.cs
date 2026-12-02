@@ -103,6 +103,7 @@ public class ContradictionChecker : MonoBehaviour
         }
 
         bool contradicts = selectedSection.Section.Contradicts(selectedRule.Rule);
+        SoundPlayer.PlayCheckResult(contradicts);
         resultText.text = contradicts ? contradictsMessage : noContradictionMessage;
         resultText.color = contradicts ? contradictsColor : noContradictionColor;
         resetRoutine = StartCoroutine(ResetAfterDelay());

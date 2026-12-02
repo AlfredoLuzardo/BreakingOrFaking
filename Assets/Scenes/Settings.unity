@@ -155,6 +155,63 @@ RectTransform:
   m_AnchoredPosition: {x: -5, y: 0}
   m_SizeDelta: {x: -20, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!1001 &65638379
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 3518083393412747727, guid: c93140f8e1436f749bf94665bf2e5078, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3518083393412747727, guid: c93140f8e1436f749bf94665bf2e5078, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3518083393412747727, guid: c93140f8e1436f749bf94665bf2e5078, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3518083393412747727, guid: c93140f8e1436f749bf94665bf2e5078, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3518083393412747727, guid: c93140f8e1436f749bf94665bf2e5078, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3518083393412747727, guid: c93140f8e1436f749bf94665bf2e5078, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3518083393412747727, guid: c93140f8e1436f749bf94665bf2e5078, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3518083393412747727, guid: c93140f8e1436f749bf94665bf2e5078, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3518083393412747727, guid: c93140f8e1436f749bf94665bf2e5078, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3518083393412747727, guid: c93140f8e1436f749bf94665bf2e5078, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7164437050012232008, guid: c93140f8e1436f749bf94665bf2e5078, type: 3}
+      propertyPath: m_Name
+      value: SoundPlayer
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: c93140f8e1436f749bf94665bf2e5078, type: 3}
 --- !u!1 &67850476
 GameObject:
   m_ObjectHideFlags: 0
@@ -167,6 +224,7 @@ GameObject:
   - component: {fileID: 67850480}
   - component: {fileID: 67850479}
   - component: {fileID: 67850478}
+  - component: {fileID: 67850481}
   m_Layer: 5
   m_Name: BackBtn
   m_TagString: Untagged
@@ -276,6 +334,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 67850476}
   m_CullTransparentMesh: 1
+--- !u!114 &67850481
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 67850476}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7d92fc7a503a69347ab0213635d26d46, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonSound
 --- !u!1 &159313408
 GameObject:
   m_ObjectHideFlags: 0
@@ -2140,3 +2210,4 @@ SceneRoots:
   - {fileID: 1557142671}
   - {fileID: 159313410}
   - {fileID: 723410959}
+  - {fileID: 65638379}

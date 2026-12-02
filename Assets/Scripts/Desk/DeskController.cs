@@ -134,7 +134,8 @@ public class DeskController : MonoBehaviour
         infoBookView.gameObject.SetActive(day.InfoBook != null);
         if (day.InfoBook != null)
         {
-            infoBookView.Show(day.InfoBook);
+            infoBookView.Show(day.InfoBook, day.Cases);
+            infoBookView.gameObject.SetActive(infoBookView.HasPages);
         }
     }
 

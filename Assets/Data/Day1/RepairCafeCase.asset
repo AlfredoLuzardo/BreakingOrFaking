@@ -15,3 +15,7 @@ MonoBehaviour:
   article: {fileID: 11400000, guid: 372e105765274489ab0cbd13449d52a3, type: 2}
   evidence: []
   isTrue: 1
+  info:
+    heading: Culture and community
+    facts:
+    - 'Westbank Repair Cafe: 45 of 60 appliances repaired in October (75 percent). Next public session: November 8. Coordinator: Jules Morgan.'

@@ -15,3 +15,7 @@ MonoBehaviour:
   article: {fileID: 11400000, guid: 49c44e235d0344fcaf6dd53361be0144, type: 2}
   evidence: []
   isTrue: 0
+  info:
+    heading: Transport
+    facts:
+    - 'Transit route survey: 200 residents surveyed, 60 in favour (30 percent).'
