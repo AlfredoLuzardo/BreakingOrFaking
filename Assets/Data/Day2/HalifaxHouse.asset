@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 94f90222588047a29fcec5caf31fb4e5, type: 3}
+  m_Name: HalifaxHouse
+  m_EditorClassIdentifier: Assembly-CSharp::PhotographData
+  date: '11022026'
+  photo: {fileID: 21300000, guid: a084159f6295c55412e01a1305b9763b, type: 3}
+  printMaterial: {fileID: 2100000, guid: 311df53046d7494d95f417bcb163ac3f, type: 2}
+  caption:
+    style: 2
+    region: 0
+    text: 'A wrecked house after the Halifax Explosion'
+    contradictedRules: []
+  credit:
+    style: 2
+    region: 0
+    text: 'Photograph: Wallace R. MacAskill'
+    contradictedRules: []
+  inspectionArea:
+    serializedVersion: 2
+    x: 0.215
+    y: 0.125
+    width: 0.585
+    height: 0.74
+  inspectionDetail:
+    style: 2
+    region: 0
+    text: 'The wooden roof and walls have fallen into a heap of timber. The archive photograph shows a home destroyed by the blast.'
+    contradictedRules: []

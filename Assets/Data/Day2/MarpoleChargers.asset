@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 81a65e015ce24ab2bb7cbfd70d3795c2, type: 3}
+  m_Name: MarpoleChargers
+  m_EditorClassIdentifier: Assembly-CSharp::ArticleData
+  date: '11022026'
+  title: 'All Four New Marpole Chargers Are Ready to Use'
+  arrangement: {fileID: 0}
+  pages:
+  - arrangement: {fileID: 0}
+    description:
+    - style: 2
+      region: 0
+      text: 'Four new electric vehicle charging posts have been installed in a Marpole parking lot. A photo submission presents the row of equipment as a new option for drivers looking for somewhere to charge in the neighbourhood.'
+      contradictedRules: []
+    - style: 2
+      region: 0
+      text: 'The sender says installation is complete and all four chargers are ready for public use. The newsroom is preparing a short opening notice based on that claim. The photograph is the only evidence provided about the equipment’s current availability.'
+      contradictedRules: []
+    images: []
+  author: []

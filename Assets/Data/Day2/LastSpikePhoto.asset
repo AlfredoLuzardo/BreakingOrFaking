@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 81a65e015ce24ab2bb7cbfd70d3795c2, type: 3}
+  m_Name: LastSpikePhoto
+  m_EditorClassIdentifier: Assembly-CSharp::ArticleData
+  date: '11022026'
+  title: 'Untouched Photo Shows the Last Spike'
+  arrangement: {fileID: 0}
+  pages:
+  - arrangement: {fileID: 0}
+    description:
+    - style: 2
+      region: 0
+      text: 'The last spike of the Canadian Pacific Railway was driven at Craigellachie, British Columbia, on November 7, 1885. Officials and workers gathered beside the tracks for a ceremony marking the completion of the railway.'
+      contradictedRules: []
+    - style: 2
+      region: 0
+      text: 'A reader has submitted this print for a feature about that day. The sender describes it as an untouched photograph made during the ceremony, showing the crowd as it appeared in 1885. The newsroom is considering using it as the feature’s main image.'
+      contradictedRules: []
+    images: []
+  author: []

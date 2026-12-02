@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 81a65e015ce24ab2bb7cbfd70d3795c2, type: 3}
+  m_Name: CanadarmFirstFlight
+  m_EditorClassIdentifier: Assembly-CSharp::ArticleData
+  date: '11022026'
+  title: 'Canadarm Extends From Columbia’s Cargo Bay'
+  arrangement: {fileID: 0}
+  pages:
+  - arrangement: {fileID: 0}
+    description:
+    - style: 2
+      region: 0
+      text: 'Canada’s robotic arm travelled aboard Space Shuttle Columbia in November 1981. Its first deployment in orbit was an important demonstration of the equipment built for use in the shuttle’s cargo bay.'
+      contradictedRules: []
+    - style: 2
+      region: 0
+      text: 'This NASA photograph accompanies a retrospective about that mission. The image shows the arm extending out from the shuttle, with Earth visible beyond it. The article describes the photograph as a record of Canadarm’s deployment during the STS-2 flight.'
+      contradictedRules: []
+    images: []
+  author: []
