@@ -11,10 +11,16 @@ public class InspectionTools : MonoBehaviour
     [SerializeField] private TMP_FontAsset font;
     [Min(1.1f)] [SerializeField] private float magnification = 2f;
     [Min(100f)] [SerializeField] private float lensDiameter = 240f;
-
+    [SerializeField] private Sprite buttonSprite;
+    [SerializeField] private Sprite buttonActiveSprite;
+    [SerializeField] private Sprite magnifierIcon;
+    [Min(0f)] [SerializeField] private float iconInset = 11f;
+    [SerializeField] private Color lensRimColor = new Color(0.69f, 0.55f, 0.27f);
+    
     private static readonly Color ButtonColor = new Color(0.17f, 0.27f, 0.29f);
     private static readonly Color ActiveColor = new Color(0.28f, 0.53f, 0.5f);
     private static readonly Color InkColor = new Color(0.98f, 0.95f, 0.85f);
+    private static readonly Color ActiveSpriteTint = new Color(0.75f, 1f, 0.9f);
 
     private RectTransform canvasRect;
     private RectTransform deskRect;
@@ -247,7 +253,16 @@ public class InspectionTools : MonoBehaviour
         }
 
         zoomButton.interactable = zoomMode || articleView.HasArticle;
-        zoomButtonImage.color = zoomMode ? ActiveColor : ButtonColor;
+        
+        if (buttonSprite != null)
+        {
+            zoomButtonImage.sprite = zoomMode && buttonActiveSprite != null ? buttonActiveSprite : buttonSprite;
+            zoomButtonImage.color = zoomMode ? ActiveSpriteTint : Color.white;
+        }
+        else
+        {
+            zoomButtonImage.color = zoomMode ? ActiveColor : ButtonColor;
+        }
         // buttonLabel.text = zoomMode ? "ZOOM ON" : "ZOOM";
     }
 
@@ -264,6 +279,23 @@ public class InspectionTools : MonoBehaviour
         zoomButton = buttonRect.GetComponent<Button>();
         zoomButton.targetGraphic = zoomButtonImage;
         zoomButton.onClick.AddListener(ToggleZoom);
+        
+        if (buttonSprite != null)
+        {
+            zoomButtonImage.sprite = buttonSprite;
+            zoomButtonImage.type = Image.Type.Sliced;
+        }
+        
+        if (magnifierIcon != null)
+        {
+            RectTransform icon = CreateObject("MagnifierIcon", buttonRect, typeof(Image));
+            Stretch(icon, iconInset);
+            Image iconImage = icon.GetComponent<Image>();
+            iconImage.sprite = magnifierIcon;
+            iconImage.preserveAspect = true;
+            iconImage.raycastTarget = false;
+            return;
+        }
 
         RectTransform glass = CreateObject("MagnifyingGlass", buttonRect, typeof(Image));
         glass.anchorMin = Vector2.zero;
@@ -311,7 +343,7 @@ public class InspectionTools : MonoBehaviour
         Stretch(border, 0f);
         Image borderImage = border.GetComponent<Image>();
         borderImage.sprite = ringSprite;
-        borderImage.color = ButtonColor;
+        borderImage.color = lensRimColor;
         borderImage.raycastTarget = false;
 
         mask = CreateObject("CircularMask", lens, typeof(Image), typeof(Mask));
