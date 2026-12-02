@@ -11,10 +11,13 @@ public class StoryCase : ScriptableObject
     [SerializeField] private List<DocumentData> evidence = new List<DocumentData>();
     [Tooltip("The answer: on if the article should be approved.")]
     [SerializeField] private bool isTrue = true;
+    [Tooltip("Facts this story adds to the info book on days it appears. Stories with the same heading share a page.")]
+    [SerializeField] private InfoPage info = new InfoPage();
 
     public ArticleData Article => article;
     public IReadOnlyList<DocumentData> Evidence => evidence;
     public bool IsTrue => isTrue;
+    public InfoPage Info => info;
     public string Title => article != null ? article.Title : name;
 
     public IEnumerable<DocumentData> AllDocuments()
