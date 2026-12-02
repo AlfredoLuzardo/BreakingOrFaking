@@ -12,7 +12,6 @@ public class ResultsScreen : MonoBehaviour
     [SerializeField] private Transform rowContainer;
     [SerializeField] private ResultRowView rowPrefab;
     [SerializeField] private Button nextDayButton;
-    [SerializeField] private Button playAgainButton;
     [SerializeField] private string briefingSceneName = "Briefing";
 
     private void Start()
@@ -39,7 +38,6 @@ public class ResultsScreen : MonoBehaviour
 
         nextDayButton.gameObject.SetActive(!isLastDay);
         nextDayButton.onClick.AddListener(NextDay);
-        playAgainButton.onClick.AddListener(PlayAgain);
     }
 
     // Lists where the day's points came from, with the points in a second column.
@@ -73,12 +71,6 @@ public class ResultsScreen : MonoBehaviour
     private void NextDay()
     {
         GameSession.AdvanceToNextDay();
-        SceneTransition.LoadScene(briefingSceneName, $"DAY {GameSession.DayIndex + 1}");
-    }
-
-    private void PlayAgain()
-    {
-        GameSession.StartNewGame();
         SceneTransition.LoadScene(briefingSceneName, $"DAY {GameSession.DayIndex + 1}");
     }
 }
