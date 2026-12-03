@@ -14,19 +14,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DayData
   dayNumber: 7
   timeLimitSeconds: 0
-  briefing: 'On the final shift, verify dates, figures, and references. Some drafts have a second page. Check what each reference actually says before you publish.'
+  briefing: 'On the final shift, the local desk covers city decisions and community news. Check dates and figures against Daily Facts, and make sure each headline matches its article. Anonymous quotes are allowed today.'
   cases:
-  - {fileID: 11400000, guid: 96977fd8d6d642dc93dda7d04bcabc68, type: 2}
-  - {fileID: 11400000, guid: 53e58b285eccd36449460432e5005b84, type: 2}
-  - {fileID: 11400000, guid: c58f91ef34cf49b1943366595fa2910a, type: 2}
-  - {fileID: 11400000, guid: dd9132f5ab25471f869ecd7603a4cecf, type: 2}
-  - {fileID: 11400000, guid: 2b6e4cba72306f648a0a1ae404a1b834, type: 2}
+  - {fileID: 11400000, guid: 6fe6e576da3c8524986b124b60a26820, type: 2}
+  - {fileID: 11400000, guid: 30aa0cfa755f19049b7b69cae94a8bb4, type: 2}
+  - {fileID: 11400000, guid: 87ad8ce480fd3d34485b607eb2f03f3d, type: 2}
+  - {fileID: 11400000, guid: 180c47263edae8c47b0ab31e0b048329, type: 2}
+  - {fileID: 11400000, guid: d6cbbd6817353a54e819548bdf563a4d, type: 2}
   rules:
   - {fileID: 11400000, guid: 121be6b78ef3df14bbf7cd5de6115dcb, type: 2}
   - {fileID: 11400000, guid: 43aa17fd071d9314b85104a320460df7, type: 2}
   - {fileID: 11400000, guid: 709207dc2eed8954e91da835ad28cbd0, type: 2}
-  - {fileID: 11400000, guid: 80c77a62c49244a5a2db2f89dab6a037, type: 2}
+  - {fileID: 11400000, guid: 58da07884ea93264db203735909ff00e, type: 2}
   conditions:
-  - {fileID: 11400000, guid: 6296b1f3906b44f1b668c49bbd233f04, type: 2}
+  - {fileID: 11400000, guid: 8d91a71463dc49878c4dac34a531b830, type: 2}
   - {fileID: 11400000, guid: 292b3e4c02ab4a718e4eceaee9b6a254, type: 2}
   infoBook: {fileID: 11400000, guid: 2623fc1ca0e44d3396d6781fca0360ac, type: 2}

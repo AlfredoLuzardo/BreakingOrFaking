@@ -1344,7 +1344,7 @@ GameObject:
   - component: {fileID: 1633509869}
   - component: {fileID: 1633509870}
   m_Layer: 5
-  m_Name: NextDayButton
+  m_Name: ContinueButton
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2337,8 +2337,10 @@ MonoBehaviour:
   pointsHeading: {fileID: 510613161442981981}
   rowContainer: {fileID: 1273576190}
   rowPrefab: {fileID: 5116547983619472751, guid: 2ddfbe288f6cc0a469a66ac0def9eb06, type: 3}
-  nextDayButton: {fileID: 1633509869}
+  continueButton: {fileID: 1633509869}
+  continueButtonLabel: {fileID: 1415838164}
   briefingSceneName: Briefing
+  titleSceneName: Title
   listMistakesFirst: 1
 --- !u!4 &1968888569
 Transform:
