@@ -11,9 +11,13 @@ public class SceneTransition : MonoBehaviour
     [SerializeField] private float fadeDuration = 0.35f;
     [SerializeField] private float titleFadeDuration = 0.3f;
     [SerializeField] private float titleHoldDuration = 1f;
-    [SerializeField] private float titleFontSize = 120f;
+    // 4x the title font's 27 px grid, so its pixels stay square and sharp.
+    [SerializeField] private float titleFontSize = 108f;
     [SerializeField] private Color overlayColor = new Color(0.08f, 0.06f, 0.05f);
     [SerializeField] private Color titleColor = new Color(0.95f, 0.92f, 0.85f);
+
+    // Pixel font for the title card, loaded from a Resources folder. Falls back to the TMP default font.
+    private const string TitleFontResourcePath = "Fonts/Jersey15-Regular Bitmap";
 
     private static SceneTransition instance;
 
@@ -70,9 +74,10 @@ public class SceneTransition : MonoBehaviour
         overlay.color = overlayColor;
 
         titleText = CreateFullScreenChild("TitleCard").AddComponent<TextMeshProUGUI>();
-        titleText.font = TMP_Settings.defaultFontAsset;
+        TMP_FontAsset titleFont = Resources.Load<TMP_FontAsset>(TitleFontResourcePath);
+        titleText.font = titleFont != null ? titleFont : TMP_Settings.defaultFontAsset;
         titleText.fontSize = titleFontSize;
-        titleText.fontStyle = FontStyles.Bold;
+        titleText.fontStyle = titleFont != null ? FontStyles.Normal : FontStyles.Bold;
         titleText.color = titleColor;
         titleText.alignment = TextAlignmentOptions.Center;
         titleText.raycastTarget = false;

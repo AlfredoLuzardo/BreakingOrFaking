@@ -14,6 +14,8 @@ public class InfoBookView : DocumentView, IPointerClickHandler
     [SerializeField] private Button closeButton;
     [SerializeField] private Vector2 closedSize = new Vector2(220f, 300f);
     [SerializeField] private Vector2 openSize = new Vector2(600f, 700f);
+    [Tooltip("Look of the Previous / Next buttons. Leave Normal empty for plain coloured buttons.")]
+    [SerializeField] private PageNavigation.ButtonStyle navigationStyle;
 
     private readonly List<Page> pages = new List<Page>();
     private InfoBookData book;
@@ -107,7 +109,7 @@ public class InfoBookView : DocumentView, IPointerClickHandler
 
         if (pageNavigation == null)
         {
-            pageNavigation = new PageNavigation(openPages, coverTitle.font, PreviousPage, NextPage);
+            pageNavigation = new PageNavigation(openPages, coverTitle.font, PreviousPage, NextPage, navigationStyle);
         }
 
         ShowCurrentPage();

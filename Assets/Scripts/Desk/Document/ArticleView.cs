@@ -15,6 +15,8 @@ public class ArticleView : DocumentView
     [Tooltip("Used when neither the page nor the article picks an arrangement. "
         + "Leave empty to stack everything in one column.")]
     [SerializeField] private PageArrangement defaultArrangement;
+    [Tooltip("Look of the Previous / Next buttons. Leave Normal empty for plain coloured buttons.")]
+    [SerializeField] private PageNavigation.ButtonStyle navigationStyle;
 
     private ScrollRect scrollRect;
     private PageNavigation pageNavigation;
@@ -196,7 +198,7 @@ public class ArticleView : DocumentView
 
         RectTransform owner = (RectTransform)transform;
         scrollRect = ScrollViewBuilder.Build(owner, sectionContainer);
-        pageNavigation = new PageNavigation(owner, messageText.font, PreviousPage, NextPage);
+        pageNavigation = new PageNavigation(owner, messageText.font, PreviousPage, NextPage, navigationStyle);
     }
 
     private void RefreshNavigation()
