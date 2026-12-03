@@ -40,11 +40,20 @@ public class DocumentStamp : MonoBehaviour
     [SerializeField] private AudioSource audioSource;
     [SerializeField] private AudioClip approvedSound;
     [SerializeField] private AudioClip deniedSound;
+    
+    [Header("Sprite Stamp")]
+    [Tooltip("If set, this sprite is used instead of the text-and-border stamp. Use the white version so Approved Color tints it.")]
+    [SerializeField] private Sprite approvedSprite;
+    [Tooltip("If set, this sprite is used instead of the text-and-border stamp. Use the white version so Denied Color tints it.")]
+    [SerializeField] private Sprite deniedSprite;
+    [Tooltip("Size of the stamp sprite. 1 = the sprite's own pixel size.")]
+    [Min(0.1f)] [SerializeField] private float spriteScale = 1f;
 
     private RectTransform stamp;
     private CanvasGroup stampGroup;
     private TMP_Text stampLabel;
     private Image[] borders;
+    private Image stampImage;
 
     public IEnumerator Play(bool approved)
     {
@@ -71,6 +80,23 @@ public class DocumentStamp : MonoBehaviour
     {
         string text = approved ? approvedText : deniedText;
         Color color = approved ? approvedColor : deniedColor;
+        Sprite sprite = approved ? approvedSprite : deniedSprite;
+
+        bool useSprite = sprite != null;
+        stampImage.gameObject.SetActive(useSprite);
+        stampLabel.gameObject.SetActive(!useSprite);
+        foreach (Image border in borders)
+        {
+            border.gameObject.SetActive(!useSprite);
+        }
+
+        if (useSprite)
+        {
+            stampImage.sprite = sprite;
+            stampImage.color = color;
+            stamp.sizeDelta = sprite.rect.size * spriteScale;
+            return;
+        }
 
         stampLabel.text = text;
         stampLabel.color = color;
@@ -143,6 +169,7 @@ public class DocumentStamp : MonoBehaviour
         }
 
         stamp = CreateStampRoot(document != null ? document : (RectTransform)transform);
+        stampImage = CreateStampImage(stamp);
         stampLabel = CreateLabel(stamp);
         borders = CreateBorders(stamp);
         stamp.gameObject.SetActive(false);
@@ -226,5 +253,16 @@ public class DocumentStamp : MonoBehaviour
         rect.anchorMax = anchorMax;
         rect.offsetMin = offsetMin;
         rect.offsetMax = offsetMax;
+    }
+    
+    private static Image CreateStampImage(RectTransform parent)
+    {
+        RectTransform rect = CreateChild("StampImage", parent, typeof(Image));
+        SetAnchors(rect, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
+
+        Image image = rect.GetComponent<Image>();
+        image.raycastTarget = false;
+        image.preserveAspect = true;
+        return image;
     }
 }

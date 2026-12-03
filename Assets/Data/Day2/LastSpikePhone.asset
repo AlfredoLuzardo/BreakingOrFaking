@@ -1,0 +1,39 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 94f90222588047a29fcec5caf31fb4e5, type: 3}
+  m_Name: LastSpikePhone
+  m_EditorClassIdentifier: Assembly-CSharp::PhotographData
+  date: '11071885'
+  photo: {fileID: 21300000, guid: caa0331dc623daaf0e65c6101e1a4c03, type: 3}
+  printMaterial: {fileID: 2100000, guid: 311df53046d7494d95f417bcb163ac3f, type: 2}
+  caption:
+    style: 2
+    region: 0
+    text: 'Submitted print of the 1885 railway ceremony'
+    contradictedRules: []
+  credit:
+    style: 2
+    region: 0
+    text: 'Submitted archive print'
+    contradictedRules: []
+  inspectionArea:
+    serializedVersion: 2
+    x: 0.78
+    y: 0.322
+    width: 0.109
+    height: 0.158
+  inspectionDetail:
+    style: 2
+    region: 0
+    text: 'The person is holding a modern smartphone. That rules out an untouched 1885 photograph.'
+    contradictedRules:
+    - {fileID: 11400000, guid: dec484def07e96ec5c30c87beb4077ad, type: 2}

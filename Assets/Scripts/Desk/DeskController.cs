@@ -53,6 +53,7 @@ public class DeskController : MonoBehaviour
     private readonly HashSet<(Section, RuleData)> foundContradictions = new HashSet<(Section, RuleData)>();
     private int wrongChecks;
     private float timeRemaining;
+    private int dayTimeLimit;
     private int displayedSeconds = -1;
     private Color normalTimeColor = new Color();
     private bool isEndingDay;
@@ -65,7 +66,8 @@ public class DeskController : MonoBehaviour
         int dayIndex = GameSession.DayIndex;
         DayData day = campaign.GetDay(dayIndex);
         GameSession.BeginDay(day.DayNumber);
-        timeRemaining = Mathf.Max(1, dayDurationSeconds);
+        dayTimeLimit = day.TimeLimitSeconds > 0 ? day.TimeLimitSeconds : Mathf.Max(1, dayDurationSeconds);
+        timeRemaining = dayTimeLimit;
         if (weatherManager != null)
         {
             weatherManager.ShowDay(day);
@@ -93,7 +95,7 @@ public class DeskController : MonoBehaviour
         timeRemaining = Mathf.Max(0f, timeRemaining - Time.unscaledDeltaTime);
         if (weatherManager != null)
         {
-            weatherManager.SetDayProgress(1f - timeRemaining / Mathf.Max(1, dayDurationSeconds));
+            weatherManager.SetDayProgress(1f - timeRemaining / dayTimeLimit);
         }
         UpdateTimeText();
         UpdateImageTimer();
@@ -105,7 +107,7 @@ public class DeskController : MonoBehaviour
 
     private void UpdateImageTimer()
     {
-        float progress = Mathf.Clamp01(timeRemaining / Mathf.Max(1, dayDurationSeconds));
+        float progress = Mathf.Clamp01(timeRemaining / dayTimeLimit);
         dayTimerImage.fillAmount = progress;
         dayTimerImage.color = progress >= 0.5f
             ? Color.Lerp(Color.softYellow, initColor, (progress - 0.5f) * 2f)

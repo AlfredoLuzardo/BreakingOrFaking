@@ -16,6 +16,12 @@ MonoBehaviour:
   briefing: Placeholder day. Anonymous quotes are allowed again, but headlines are
     under review.
   cases:
+  - {fileID: 11400000, guid: 6fe6e576da3c8524986b124b60a26820, type: 2}
+  - {fileID: 11400000, guid: 30aa0cfa755f19049b7b69cae94a8bb4, type: 2}
+  - {fileID: 11400000, guid: 87ad8ce480fd3d34485b607eb2f03f3d, type: 2}
+  - {fileID: 11400000, guid: 180c47263edae8c47b0ab31e0b048329, type: 2}
+  - {fileID: 11400000, guid: c2fdd25c680258a45801da71b1970715, type: 2}
+  - {fileID: 11400000, guid: d6cbbd6817353a54e819548bdf563a4d, type: 2}
   - {fileID: 11400000, guid: 1def3d78c079f32459b4059ff38427c4, type: 2}
   - {fileID: 11400000, guid: bcd92bc5c392f1447bf5181257caa560, type: 2}
   - {fileID: 11400000, guid: 53e58b285eccd36449460432e5005b84, type: 2}

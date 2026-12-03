@@ -8,20 +8,46 @@ public class PageNavigation
 {
     public const float ReservedHeight = 96f;
 
+    private const float DefaultLabelFontSize = 22f;
+
+    // Optional look for the Previous / Next buttons and the page number.
+    // Leave Normal empty for plain coloured buttons, and Font empty to use the document's font.
+    [System.Serializable]
+    public struct ButtonStyle
+    {
+        [Tooltip("Normal button, e.g. button_dark. Leave empty for plain coloured buttons.")]
+        public Sprite normal;
+        [Tooltip("While held down, e.g. button_dark_pressed.")]
+        public Sprite pressed;
+        [Tooltip("When there is no previous / next page, e.g. button_disabled.")]
+        public Sprite disabled;
+        [Tooltip("Font for the button labels and page number, e.g. a pixel font. Leave empty to use the document's font.")]
+        public TMP_FontAsset font;
+        [Tooltip("Label size. For a pixel font use a whole multiple of its pixel size (Press Start 2P: 8, 16, 24).")]
+        public float fontSize;
+
+        public bool IsSet => normal != null;
+    }
+
     private static readonly Color ButtonColor = new Color(0.16f, 0.24f, 0.25f);
     private static readonly Color PageNumberColor = new Color(0.15f, 0.15f, 0.15f);
 
     private readonly int layer;
     private readonly TMP_FontAsset font;
+    private readonly ButtonStyle style;
+    private readonly float labelFontSize;
     private readonly RectTransform root;
     private readonly Button previousButton;
     private readonly Button nextButton;
     private readonly TMP_Text pageNumberText;
 
-    public PageNavigation(RectTransform owner, TMP_FontAsset font, UnityAction onPrevious, UnityAction onNext)
+    public PageNavigation(RectTransform owner, TMP_FontAsset font, UnityAction onPrevious, UnityAction onNext,
+        ButtonStyle style = default)
     {
         layer = owner.gameObject.layer;
-        this.font = font;
+        this.font = style.font != null ? style.font : font;
+        this.style = style;
+        labelFontSize = style.fontSize > 0f ? style.fontSize : DefaultLabelFontSize;
         root = CreateRoot(owner);
         previousButton = CreateButton("PreviousPage", "Previous", 0f, 0.27f, onPrevious);
         nextButton = CreateButton("NextPage", "Next", 0.73f, 1f, onNext);
@@ -58,10 +84,27 @@ public class PageNavigation
         SetHorizontalAnchors(rect, left, right);
 
         Image background = rect.GetComponent<Image>();
-        background.color = ButtonColor;
-
         Button button = rect.GetComponent<Button>();
         button.targetGraphic = background;
+
+        if (style.IsSet)
+        {
+            background.sprite = style.normal;
+            background.type = Image.Type.Sliced;
+            background.color = Color.white;
+            button.transition = Selectable.Transition.SpriteSwap;
+            button.spriteState = new SpriteState
+            {
+                highlightedSprite = style.normal,
+                selectedSprite = style.normal,
+                pressedSprite = style.pressed,
+                disabledSprite = style.disabled,
+            };
+        }
+        else
+        {
+            background.color = ButtonColor;
+        }
         button.onClick.AddListener(onClick);
 
         TMP_Text label = CreateLabel("Label", rect);
@@ -75,7 +118,13 @@ public class PageNavigation
     {
         TMP_Text label = CreateObject(name, parent, typeof(TextMeshProUGUI)).GetComponent<TMP_Text>();
         label.font = font;
-        label.fontSize = 22f;
+        label.fontSize = labelFontSize;
+        if (style.font != null)
+        {
+            // Match the other pixel-font buttons, which are all caps.
+            label.fontStyle = FontStyles.UpperCase;
+        }
+
         label.alignment = TextAlignmentOptions.Center;
         label.raycastTarget = false;
         return label;
