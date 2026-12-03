@@ -1,0 +1,39 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 94f90222588047a29fcec5caf31fb4e5, type: 3}
+  m_Name: GastownReflection
+  m_EditorClassIdentifier: Assembly-CSharp::PhotographData
+  date: '11022026'
+  photo: {fileID: 21300000, guid: dfb07bc75edc4af15e09b2e11c7cf0b0, type: 3}
+  printMaterial: {fileID: 0}
+  caption:
+    style: 2
+    region: 0
+    text: 'Submitted street photo from Gastown'
+    contradictedRules: []
+  credit:
+    style: 2
+    region: 0
+    text: 'Submitted photo'
+    contradictedRules: []
+  inspectionArea:
+    serializedVersion: 2
+    x: 0.668
+    y: 0.447
+    width: 0.221
+    height: 0.196
+  inspectionDetail:
+    style: 2
+    region: 0
+    text: 'The barricade is still reflected in the storefront glass across the same lane. The image edit removed it only from the street itself.'
+    contradictedRules:
+    - {fileID: 11400000, guid: dec484def07e96ec5c30c87beb4077ad, type: 2}

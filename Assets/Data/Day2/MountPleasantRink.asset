@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 81a65e015ce24ab2bb7cbfd70d3795c2, type: 3}
+  m_Name: MountPleasantRink
+  m_EditorClassIdentifier: Assembly-CSharp::ArticleData
+  date: '11022026'
+  title: 'New Mount Pleasant Rink Built With All-New Boards'
+  arrangement: {fileID: 0}
+  pages:
+  - arrangement: {fileID: 0}
+    description:
+    - style: 2
+      region: 0
+      text: 'A newly built outdoor skating rink in Mount Pleasant is being presented as a new place for neighbourhood recreation. The submitted photograph shows the sheet of ice, perimeter boards and nearby residential buildings.'
+      contradictedRules: []
+    - style: 2
+      region: 0
+      text: 'The accompanying description says every board surrounding the ice was newly supplied for the project. The newsroom is preparing an opening feature that repeats the claim of all-new materials. The photograph has been supplied to illustrate the finished rink.'
+      contradictedRules: []
+    images: []
+  author: []

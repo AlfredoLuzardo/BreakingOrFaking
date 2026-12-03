@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 81a65e015ce24ab2bb7cbfd70d3795c2, type: 3}
+  m_Name: CommercialDriveRepair
+  m_EditorClassIdentifier: Assembly-CSharp::ArticleData
+  date: '11022026'
+  title: 'Volunteers Offer Free Bike Repairs on Commercial Drive'
+  arrangement: {fileID: 0}
+  pages:
+  - arrangement: {fileID: 0}
+    description:
+    - style: 2
+      region: 0
+      text: 'Volunteers have set up a bicycle repair stand on Commercial Drive. A submitted street photograph shows someone working on a bicycle while the stand and tools occupy a small space beside the storefronts.'
+      contradictedRules: []
+    - style: 2
+      region: 0
+      text: 'The submission describes the event as a free service for people bringing their bikes by. The newsroom is preparing a community notice about the offer and plans to use the photograph alongside it. The article says riders can receive repairs without being charged.'
+      contradictedRules: []
+    images: []
+  author: []

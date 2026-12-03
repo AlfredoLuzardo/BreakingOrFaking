@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 81a65e015ce24ab2bb7cbfd70d3795c2, type: 3}
+  m_Name: EastVanSolar
+  m_EditorClassIdentifier: Assembly-CSharp::ArticleData
+  date: '11022026'
+  title: 'East Vancouver Solar Panels Survive Hail Undamaged'
+  arrangement: {fileID: 0}
+  pages:
+  - arrangement: {fileID: 0}
+    description:
+    - style: 2
+      region: 0
+      text: 'A photo submitted after a hailstorm shows the rooftop solar array at an East Vancouver community centre. The story concerns whether the glass panels escaped damage during the weather.'
+      contradictedRules: []
+    - style: 2
+      region: 0
+      text: 'The sender says the entire array survived intact and describes every panel as undamaged. The newsroom has been asked to include the photograph with a neighbourhood update. The claim applies to the whole array pictured, including the panels farther from the camera.'
+      contradictedRules: []
+    images: []
+  author: []

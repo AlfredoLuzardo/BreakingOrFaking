@@ -5,6 +5,8 @@ using UnityEngine;
 public class DayData : ScriptableObject
 {
     [SerializeField] private int dayNumber = 1;
+    [Tooltip("Day length in seconds. Zero uses the default desk timer.")]
+    [Min(0)] [SerializeField] private int timeLimitSeconds;
     [Tooltip("Optional message shown on the briefing screen before this day starts.")]
     [TextArea(2, 6)]
     [SerializeField] private string briefing;
@@ -16,6 +18,7 @@ public class DayData : ScriptableObject
     [SerializeField] private InfoBookData infoBook;
 
     public int DayNumber => dayNumber;
+    public int TimeLimitSeconds => timeLimitSeconds;
     public IReadOnlyList<StoryCase> Cases => cases;
     public string Briefing => briefing;
     public IReadOnlyList<RuleData> Rules => rules;
