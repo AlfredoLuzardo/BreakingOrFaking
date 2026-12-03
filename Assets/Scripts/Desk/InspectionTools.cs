@@ -59,6 +59,7 @@ public class InspectionTools : MonoBehaviour
     {
         if (!zoomMode || Mouse.current == null)
         {
+            ClearMagnifiedDocument();
             if (lens != null)
             {
                 lens.gameObject.SetActive(false);
@@ -71,6 +72,7 @@ public class InspectionTools : MonoBehaviour
         DocumentView document = FindDocumentAt(pointer);
         if (document == null)
         {
+            ClearMagnifiedDocument();
             lens.gameObject.SetActive(false);
             return;
         }
@@ -83,6 +85,7 @@ public class InspectionTools : MonoBehaviour
         if (!RectTransformUtility.ScreenPointToLocalPointInRectangle(
             canvasRect, pointer, null, out Vector2 pointerLocal))
         {
+            ClearMagnifiedDocument();
             lens.gameObject.SetActive(false);
             return;
         }
@@ -108,7 +111,7 @@ public class InspectionTools : MonoBehaviour
             magnifiedScroll.verticalNormalizedPosition = sourceScroll.verticalNormalizedPosition;
         }
 
-        // Keep evidence highlights in the lens in sync without rebuilding the page.
+        // Keep selection feedback in the lens in sync without rebuilding the page.
         for (int i = 0; i < sourceSections.Length && i < magnifiedSections.Length; i++)
         {
             Image sourceImage = sourceSections[i].GetComponent<Image>();
@@ -150,6 +153,15 @@ public class InspectionTools : MonoBehaviour
         if (ringSprite != null) Destroy(ringSprite);
         if (discTexture != null) Destroy(discTexture);
         if (ringTexture != null) Destroy(ringTexture);
+    }
+
+    private void OnDisable()
+    {
+        ClearMagnifiedDocument();
+        if (lens != null)
+        {
+            lens.gameObject.SetActive(false);
+        }
     }
 
     private void ToggleZoom()
@@ -205,6 +217,16 @@ public class InspectionTools : MonoBehaviour
         magnifiedScroll = copy.GetComponent<WheelScrollRect>();
         sourceSections = VisibleSections(document.gameObject);
         magnifiedSections = VisibleSections(copy);
+        bool magnifyingPhotograph = document is PhotographView;
+        for (int i = 0; i < sourceSections.Length && i < magnifiedSections.Length; i++)
+        {
+            sourceSections[i].RevealIn(magnifiedSections[i]);
+            if (magnifyingPhotograph)
+            {
+                sourceSections[i].SetHoverHighlightEnabled(false);
+            }
+            sourceSections[i].SetInspectionEnabled(true);
+        }
         Canvas.ForceUpdateCanvases();
     }
 
@@ -225,6 +247,22 @@ public class InspectionTools : MonoBehaviour
 
     private void ClearMagnifiedDocument()
     {
+        if (sourceSections != null)
+        {
+            bool magnifyingPhotograph = sourceDocument is PhotographView;
+            foreach (SectionView section in sourceSections)
+            {
+                if (section != null)
+                {
+                    section.SetInspectionEnabled(false);
+                    if (magnifyingPhotograph)
+                    {
+                        section.SetHoverHighlightEnabled(true);
+                    }
+                }
+            }
+        }
+
         if (magnifiedDocument != null)
         {
             magnifiedDocument.gameObject.SetActive(false);

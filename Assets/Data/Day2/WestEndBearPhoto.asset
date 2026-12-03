@@ -1,0 +1,39 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 94f90222588047a29fcec5caf31fb4e5, type: 3}
+  m_Name: WestEndBearPhoto
+  m_EditorClassIdentifier: Assembly-CSharp::PhotographData
+  date: '11022026'
+  photo: {fileID: 21300000, guid: 0e6f75012cafc00f3047446344326edf, type: 3}
+  printMaterial: {fileID: 0}
+  caption:
+    style: 2
+    region: 0
+    text: 'Submitted photo from across a residential street'
+    contradictedRules: []
+  credit:
+    style: 2
+    region: 0
+    text: 'Submitted photo'
+    contradictedRules: []
+  inspectionArea:
+    serializedVersion: 2
+    x: 0.553
+    y: 0.574
+    width: 0.094
+    height: 0.056
+  inspectionDetail:
+    style: 2
+    region: 0
+    text: 'The bear has five legs, including an extra leg under its belly. The anatomy gives away the generated image.'
+    contradictedRules:
+    - {fileID: 11400000, guid: dec484def07e96ec5c30c87beb4077ad, type: 2}

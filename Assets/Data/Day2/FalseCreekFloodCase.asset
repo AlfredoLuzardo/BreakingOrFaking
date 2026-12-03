@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6adce77ec7cf44fcb862f4279245471d, type: 3}
+  m_Name: FalseCreekFloodCase
+  m_EditorClassIdentifier: Assembly-CSharp::StoryCase
+  article: {fileID: 11400000, guid: 40e8638857c61b699b4191fcb1a762ab, type: 2}
+  evidence:
+  - {fileID: 11400000, guid: e42531d1e9d4abb12356432eda406519, type: 2}
+  isTrue: 1
