@@ -16,3 +16,7 @@ MonoBehaviour:
   evidence:
   - {fileID: 11400000, guid: b7ec85c8e26e337c7bf3842feca9215c, type: 2}
   isTrue: 0
+  info:
+    heading: 'A new flag and the Marathon of Hope'
+    facts:
+    - 'Canada’s new flag, raised on February 15, 1965, has one maple leaf in the centre and plain bars at the sides.'

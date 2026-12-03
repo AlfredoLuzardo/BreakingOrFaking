@@ -16,3 +16,7 @@ MonoBehaviour:
   evidence:
   - {fileID: 11400000, guid: 9b9fcbb2f3361fe0b2314c74d782153a, type: 2}
   isTrue: 1
+  info:
+    heading: 'A new flag and the Marathon of Hope'
+    facts:
+    - 'Terry Fox often ran in a white Marathon of Hope shirt with a Canadian emblem. This photo was taken in Toronto on July 12, 1980.'

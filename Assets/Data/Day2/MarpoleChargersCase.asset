@@ -16,3 +16,7 @@ MonoBehaviour:
   evidence:
   - {fileID: 11400000, guid: de22e784a866b329a14351bc0bf93ddd, type: 2}
   isTrue: 0
+  info:
+    heading: 'Marpole and East Vancouver'
+    facts:
+    - 'A service tag farther down the row can show whether all the chargers are available.'

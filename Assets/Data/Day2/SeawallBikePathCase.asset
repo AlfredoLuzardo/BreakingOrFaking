@@ -16,3 +16,7 @@ MonoBehaviour:
   evidence:
   - {fileID: 11400000, guid: da831af5f2ac29ee29beb8d3807d0e79, type: 2}
   isTrue: 1
+  info:
+    heading: 'Commercial Drive and the seawall'
+    facts:
+    - 'A painted bicycle symbol identifies the cleared strip as the cycle path.'

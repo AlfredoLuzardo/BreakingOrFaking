@@ -16,3 +16,7 @@ MonoBehaviour:
   evidence:
   - {fileID: 11400000, guid: 621e1ab427945bbfdc93d49cee8bf98c, type: 2}
   isTrue: 0
+  info:
+    heading: 'Gastown and the West End'
+    facts:
+    - 'A black bear has four legs. Follow the animal’s silhouette down to the pavement.'

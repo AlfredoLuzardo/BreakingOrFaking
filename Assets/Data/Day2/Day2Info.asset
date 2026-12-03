@@ -14,31 +14,3 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::InfoBookData
   date:
   title: Daily Facts
-  pages:
-  - heading: 'Early Canadian history'
-    facts:
-    - 'The last-spike ceremony took place at Craigellachie on November 7, 1885. Look for an object that could not have been there.'
-    - 'The Halifax Explosion damaged or destroyed homes in Richmond. This newspaper photograph records the destruction of one home.'
-  - heading: 'A new flag and the Marathon of Hope'
-    facts:
-    - 'Canada’s new flag, raised on February 15, 1965, has one maple leaf in the centre and plain bars at the sides.'
-    - 'Terry Fox often ran in a white Marathon of Hope shirt with a Canadian emblem. This photo was taken in Toronto on July 12, 1980.'
-  - heading: 'Canadarm''s first flight'
-    facts:
-    - 'Canadarm was first deployed in orbit on November 13, 1981, aboard Columbia. It is the long articulated arm in the foreground.'
-  - heading: 'Gastown and the West End'
-    facts:
-    - 'For the Gastown photo, compare objects in the lane with what the shop window reflects.'
-    - 'A black bear has four legs. Follow the animal’s silhouette down to the pavement.'
-  - heading: 'Marpole and East Vancouver'
-    facts:
-    - 'A service tag farther down the row can show whether all the chargers are available.'
-    - 'One clearly damaged panel is enough to contradict a claim that the entire array was undamaged.'
-  - heading: 'Mount Pleasant and False Creek'
-    facts:
-    - 'A newly built rink can use older boards. Check the material on the far side of the ice.'
-    - 'A continuous muddy line on the door above the doorstep supports the floodwater height reported in the draft.'
-  - heading: 'Commercial Drive and the seawall'
-    facts:
-    - 'Read the sign beside the stand to check whether the service costs anything.'
-    - 'A painted bicycle symbol identifies the cleared strip as the cycle path.'

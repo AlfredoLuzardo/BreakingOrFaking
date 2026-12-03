@@ -16,3 +16,7 @@ MonoBehaviour:
   evidence:
   - {fileID: 11400000, guid: 08370a39ce5a307043ebef5bd6ef7135, type: 2}
   isTrue: 0
+  info:
+    heading: 'Mount Pleasant and False Creek'
+    facts:
+    - 'A newly built rink can use older boards. Check the material on the far side of the ice.'

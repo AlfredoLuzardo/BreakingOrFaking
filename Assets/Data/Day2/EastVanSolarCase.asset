@@ -16,3 +16,7 @@ MonoBehaviour:
   evidence:
   - {fileID: 11400000, guid: 56b4581c3fd04c1031be79ea246ffdb9, type: 2}
   isTrue: 0
+  info:
+    heading: 'Marpole and East Vancouver'
+    facts:
+    - 'One clearly damaged panel is enough to contradict a claim that the entire array was undamaged.'
