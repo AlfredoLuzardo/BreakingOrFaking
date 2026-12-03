@@ -10,12 +10,28 @@ public class ResultRowView : MonoBehaviour
     [SerializeField] private Color correctColor = new Color(0.78f, 0.9f, 0.76f);
     [SerializeField] private Color wrongColor = new Color(0.95f, 0.76f, 0.72f);
 
+    [Header("Verdict stamp (optional)")]
+    [SerializeField] private Image verdictStamp;
+    [SerializeField] private Sprite correctStamp;
+    [SerializeField] private Sprite wrongStamp;
+    [SerializeField] private float correctStampAngle = -6f;
+    [SerializeField] private float wrongStampAngle = 5f;
+    [SerializeField] private Color summaryColor = new Color(0.27f, 0.26f, 0.24f);
+
     public void Setup(DecisionRecord decision)
     {
         background.color = decision.IsCorrect ? correctColor : wrongColor;
+        bool hasStamp = ShowStamp(decision.IsCorrect);
 
         StringBuilder text = new StringBuilder();
-        AppendSummary(text, decision);
+        if (hasStamp)
+        {
+            AppendPrintedSummary(text, decision, summaryColor);
+        }
+        else
+        {
+            AppendSummary(text, decision);
+        }
         if (!AppendContradictions(text, decision.Case))
         {
             text.AppendLine(decision.Case.IsTrue
@@ -24,6 +40,28 @@ public class ResultRowView : MonoBehaviour
         }
 
         label.text = text.ToString().TrimEnd();
+    }
+
+    private bool ShowStamp(bool isCorrect)
+    {
+        if (verdictStamp == null || correctStamp == null || wrongStamp == null)
+        {
+            return false;
+        }
+
+        verdictStamp.sprite = isCorrect ? correctStamp : wrongStamp;
+        verdictStamp.SetNativeSize();
+        verdictStamp.rectTransform.localEulerAngles = new Vector3(0f, 0f, isCorrect ? correctStampAngle : wrongStampAngle);
+        verdictStamp.gameObject.SetActive(true);
+        return true;
+    }
+
+    private static void AppendPrintedSummary(StringBuilder text, DecisionRecord decision, Color color)
+    {
+        text.AppendLine($"<b>{decision.Case.Title}</b>");
+        text.AppendLine($"<i><color=#{ColorUtility.ToHtmlStringRGB(color)}>"
+            + $"You {(decision.Approved ? "approved" : "denied")}  \u00b7  "
+            + $"Answer: {(decision.Case.IsTrue ? "real" : "fake")}</color></i>");
     }
 
     private static void AppendSummary(StringBuilder text, DecisionRecord decision)

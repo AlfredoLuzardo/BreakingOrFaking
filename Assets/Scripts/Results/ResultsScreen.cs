@@ -9,6 +9,8 @@ public class ResultsScreen : MonoBehaviour
     [SerializeField] private TMP_Text headerText;
     [SerializeField] private TMP_Text scoreText;
     [SerializeField] private TMP_Text breakdownText;
+    [Tooltip("Optional separate heading for the points box. When set, the breakdown text leaves out its own heading.")]
+    [SerializeField] private TMP_Text pointsHeading;
     [SerializeField] private Transform rowContainer;
     [SerializeField] private ResultRowView rowPrefab;
     [SerializeField] private Button nextDayButton;
@@ -25,7 +27,7 @@ public class ResultsScreen : MonoBehaviour
         scoreText.text = isLastDay
             ? $"Day score: {GameSession.DayScore}    Final total: {GameSession.TotalScore}"
             : $"Day score: {GameSession.DayScore}    Total: {GameSession.TotalScore}";
-        breakdownText.text = BuildBreakdown(isLastDay);
+        breakdownText.text = BuildBreakdown(isLastDay, pointsHeading == null);
         if (GameSession.UndecidedCount > 0)
         {
             scoreText.text += $"    Undecided: {GameSession.UndecidedCount}";
@@ -43,13 +45,17 @@ public class ResultsScreen : MonoBehaviour
     }
 
     // Lists where the day's points came from, with the points in a second column.
-    private static string BuildBreakdown(bool isLastDay)
+    private static string BuildBreakdown(bool isLastDay, bool includeHeading)
     {
         int freeWrongChecks = GameSession.WrongChecks - GameSession.PenalizedWrongChecks;
 
         StringBuilder text = new StringBuilder();
-        text.AppendLine("<b>Points</b>");
-        text.AppendLine();
+        if (includeHeading)
+        {
+            text.AppendLine("<b>Points</b>");
+            text.AppendLine();
+        }
+
         AppendRow(text, $"Correct calls ({GameSession.CorrectCalls})", Signed(GameSession.CorrectCallPoints));
         AppendRow(text, $"Wrong calls ({GameSession.WrongCalls})", Signed(GameSession.WrongCallPoints));
         AppendRow(text, $"Contradictions found ({GameSession.ContradictionsFound})", Signed(GameSession.ContradictionPoints));

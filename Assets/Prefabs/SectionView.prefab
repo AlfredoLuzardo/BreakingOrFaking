@@ -121,9 +121,11 @@ MonoBehaviour:
   hoverColor: {r: 1, g: 0.9294118, b: 0.54901963, a: 1}
   selectedColor: {r: 1, g: 0.82, b: 0.2, a: 0.9}
   label: {fileID: 6100006249442012871}
-  titleFontSize: 44
-  headerFontSize: 32
+  titleFontSize: 68
+  headerFontSize: 54
   bodyFontSize: 26
+  titleFont: {fileID: 11400000, guid: 8622e343822241b4288392a3e88502aa, type: 2}
+  headerFont: {fileID: 11400000, guid: 5560e332e970fc847ba0d27e2f089d9e, type: 2}
 --- !u!1 &5958934840434963376
 GameObject:
   m_ObjectHideFlags: 0
