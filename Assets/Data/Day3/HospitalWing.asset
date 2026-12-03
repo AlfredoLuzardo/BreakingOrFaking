@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 81a65e015ce24ab2bb7cbfd70d3795c2, type: 3}
+  m_Name: HospitalWing
+  m_EditorClassIdentifier: Assembly-CSharp::ArticleData
+  date: 11052026
+  title: St. Clare Hospital Opens Children's Wing
+  arrangement: {fileID: 0}
+  pages:
+  - arrangement: {fileID: 0}
+    description:
+    - style: 1
+      region: 0
+      text: Opening
+      contradictedRules: []
+    - style: 2
+      region: 0
+      text: The new children's wing at St. Clare Hospital will open to patients on
+        November 15, with 40 beds.
+      contradictedRules:
+      - {fileID: 11400000, guid: 121be6b78ef3df14bbf7cd5de6115dcb, type: 2}
+    images: []
+  - arrangement: {fileID: 0}
+    description:
+    - style: 1
+      region: 0
+      text: Staff
+      contradictedRules: []
+    - style: 2
+      region: 0
+      text: '"We have been training new nurses since the summer," said a hospital
+        spokesperson.'
+      contradictedRules: []
+    images: []
+  author: []
