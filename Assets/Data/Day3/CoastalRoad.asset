@@ -24,6 +24,10 @@ MonoBehaviour:
       contradictedRules: []
     - style: 2
       region: 0
+      text: Coastal Road connects the harbour to nearby neighbourhoods.
+      contradictedRules: []
+    - style: 2
+      region: 0
       text: Crews closed Coastal Road overnight on November 3 to clear fallen trees.
         The road reopened at 5 a.m. the next morning.
       contradictedRules:

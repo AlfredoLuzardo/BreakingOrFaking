@@ -16,3 +16,7 @@ MonoBehaviour:
   evidence:
   - {fileID: 11400000, guid: a8ada80c3a902d6479e22252e282442b, type: 2}
   isTrue: 1
+  info:
+    heading: 'Canadian archives'
+    facts:
+    - 'Canadarm was first deployed in orbit on November 13, 1981, aboard Columbia. It is the long articulated arm in the foreground.'

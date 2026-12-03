@@ -16,3 +16,7 @@ MonoBehaviour:
   evidence:
   - {fileID: 11400000, guid: 017aac23968fa6196b7fbaea5e78563c, type: 2}
   isTrue: 1
+  info:
+    heading: 'Vancouver photo desk'
+    facts:
+    - 'Read the sign beside the stand to check whether the service costs anything.'

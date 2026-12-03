@@ -25,7 +25,8 @@ MonoBehaviour:
     - style: 2
       region: 0
       text: Northgate High's robotics team won the regional final on October 31,
-        beating 13 other teams.
+        beating 13 other teams. Students built robots to complete a series of
+        timed tasks.
       contradictedRules: []
     images: []
   - arrangement: {fileID: 0}

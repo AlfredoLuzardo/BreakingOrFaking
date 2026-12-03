@@ -16,3 +16,7 @@ MonoBehaviour:
   evidence:
   - {fileID: 11400000, guid: 81ddb7b1a13cb7e31a851b52ce7837b0, type: 2}
   isTrue: 0
+  info:
+    heading: 'Canadian archives'
+    facts:
+    - 'The last-spike ceremony took place at Craigellachie on November 7, 1885. Look for an object that could not have been there.'

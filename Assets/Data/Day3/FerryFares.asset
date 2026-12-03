@@ -25,7 +25,8 @@ MonoBehaviour:
     - style: 2
       region: 0
       text: Adult fares on the Westbank ferry will stay at $3.50 through the end
-        of 2027, the operator announced this week.
+        of 2027, the operator announced this week. The ferry links the Westbank
+        waterfront with downtown.
       contradictedRules: []
     images: []
   - arrangement: {fileID: 0}

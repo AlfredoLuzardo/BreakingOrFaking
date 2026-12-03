@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 81a65e015ce24ab2bb7cbfd70d3795c2, type: 3}
+  m_Name: WestbankGardenOpening
+  m_EditorClassIdentifier: Assembly-CSharp::ArticleData
+  date: "11092026"
+  title: 'Westbank Community Garden Opens Saturday'
+  arrangement: {fileID: 0}
+  pages:
+  - arrangement: {fileID: 0}
+    description:
+    - style: 1
+      region: 0
+      text: 'Report'
+      contradictedRules: []
+    - style: 2
+      region: 0
+      text: 'Northline Public News reports that the Westbank community garden will open to visitors on November 14.
+        The garden has shared beds for neighbourhood growers.'
+      contradictedRules: []
+    - style: 1
+      region: 0
+      text: 'Reference'
+      contradictedRules: []
+    - style: 2
+      region: 0
+      text: 'Ridge County Ledger, westbank garden opening. https://ridge-ledger.example/westbank-garden'
+      contradictedRules:
+      - {fileID: 11400000, guid: 80c77a62c49244a5a2db2f89dab6a037, type: 2}
+    - style: 2
+      region: 0
+      text: 'The garden gates open to visitors on November 14 at 10 a.m.'
+      contradictedRules: []
+    images: []
+  author: []

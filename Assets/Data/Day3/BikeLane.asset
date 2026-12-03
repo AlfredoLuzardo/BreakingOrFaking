@@ -24,6 +24,10 @@ MonoBehaviour:
       contradictedRules: []
     - style: 2
       region: 0
+      text: The lane will connect the canal path to the downtown bike network.
+      contradictedRules: []
+    - style: 2
+      region: 0
       text: Crews will finish the Canal Street bike lane on November 10, ten days
         ahead of the original schedule.
       contradictedRules:

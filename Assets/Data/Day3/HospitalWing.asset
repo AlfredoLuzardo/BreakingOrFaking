@@ -24,6 +24,10 @@ MonoBehaviour:
       contradictedRules: []
     - style: 2
       region: 0
+      text: The wing brings inpatient care for children into one part of the hospital.
+      contradictedRules: []
+    - style: 2
+      region: 0
       text: The new children's wing at St. Clare Hospital will open to patients on
         November 15, with 40 beds.
       contradictedRules:

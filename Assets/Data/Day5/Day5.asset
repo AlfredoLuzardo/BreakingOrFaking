@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5cab18934bd2a6b478004293f52f093b, type: 3}
+  m_Name: Day5
+  m_EditorClassIdentifier: Assembly-CSharp::DayData
+  dayNumber: 5
+  timeLimitSeconds: 0
+  briefing: 'Check who published each reference and what it covers. The reference excerpts are printed in the drafts. If a reference fails to back up a claim, select the reference text and check it against the source rule.'
+  cases:
+  - {fileID: 11400000, guid: 8729aed63620421c8786c045e651178a, type: 2}
+  - {fileID: 11400000, guid: 1eadab4afb3c42afbfe1423879b1ae3e, type: 2}
+  - {fileID: 11400000, guid: bcd92bc5c392f1447bf5181257caa560, type: 2}
+  - {fileID: 11400000, guid: 2604f66246af464c869e10c48e2bacc9, type: 2}
+  - {fileID: 11400000, guid: 4cdd7b19d0ffd6147b01c16ca880f0ae, type: 2}
+  rules:
+  - {fileID: 11400000, guid: 121be6b78ef3df14bbf7cd5de6115dcb, type: 2}
+  - {fileID: 11400000, guid: 43aa17fd071d9314b85104a320460df7, type: 2}
+  - {fileID: 11400000, guid: 709207dc2eed8954e91da835ad28cbd0, type: 2}
+  - {fileID: 11400000, guid: 58da07884ea93264db203735909ff00e, type: 2}
+  - {fileID: 11400000, guid: 80c77a62c49244a5a2db2f89dab6a037, type: 2}
+  conditions:
+  - {fileID: 11400000, guid: 6296b1f3906b44f1b668c49bbd233f04, type: 2}
+  - {fileID: 11400000, guid: 8d91a71463dc49878c4dac34a531b830, type: 2}
+  infoBook: {fileID: 11400000, guid: 835829c83cc24fe3850e3238ce85d3da, type: 2}

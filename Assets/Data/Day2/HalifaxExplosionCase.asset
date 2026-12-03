@@ -16,3 +16,7 @@ MonoBehaviour:
   evidence:
   - {fileID: 11400000, guid: 9d60592351b12b2a3ab1345406965b23, type: 2}
   isTrue: 1
+  info:
+    heading: 'Canadian archives'
+    facts:
+    - 'The Halifax Explosion damaged or destroyed homes in Richmond. This newspaper photograph records the destruction of one home.'

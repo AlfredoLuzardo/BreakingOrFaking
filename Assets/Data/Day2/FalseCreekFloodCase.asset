@@ -16,3 +16,7 @@ MonoBehaviour:
   evidence:
   - {fileID: 11400000, guid: e42531d1e9d4abb12356432eda406519, type: 2}
   isTrue: 1
+  info:
+    heading: 'Vancouver photo desk'
+    facts:
+    - 'A continuous muddy line on the door above the doorstep supports the floodwater height reported in the draft.'

@@ -24,6 +24,10 @@ MonoBehaviour:
       contradictedRules: []
     - style: 2
       region: 0
+      text: The project includes resurfacing paths and replacing playground equipment.
+      contradictedRules: []
+    - style: 2
+      region: 0
       text: City council approved $2.4 million for the Riverside Park renovation
         on October 29, by a vote of 7 to 2.
       contradictedRules:
