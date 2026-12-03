@@ -16,7 +16,7 @@ public class ResultRowView : MonoBehaviour
     [SerializeField] private Sprite wrongStamp;
     [SerializeField] private float correctStampAngle = -6f;
     [SerializeField] private float wrongStampAngle = 5f;
-    [SerializeField] private Color summaryColor = new Color(0.27f, 0.26f, 0.24f);
+    [SerializeField] private Color summaryColor = new Color(0.18f, 0.17f, 0.16f);
 
     public void Setup(DecisionRecord decision)
     {
@@ -62,6 +62,8 @@ public class ResultRowView : MonoBehaviour
         text.AppendLine($"<i><color=#{ColorUtility.ToHtmlStringRGB(color)}>"
             + $"You {(decision.Approved ? "approved" : "denied")}  \u00b7  "
             + $"Answer: {(decision.Case.IsTrue ? "real" : "fake")}</color></i>");
+        // Blank line so the explanation reads as its own paragraph under the decision.
+        text.AppendLine();
     }
 
     private static void AppendSummary(StringBuilder text, DecisionRecord decision)
@@ -72,9 +74,17 @@ public class ResultRowView : MonoBehaviour
             + $"<b>{(decision.IsCorrect ? "Correct" : "Wrong")}</b>");
     }
 
-    private static bool AppendContradictions(StringBuilder text, StoryCase storyCase)
+    // Rich-text layout for each problem: the broken rule on top, the offending text indented underneath.
+    private const string QuoteIndent = "4%";
+    private const string QuoteSize = "92%";
+    private const string GapBetweenProblems = "<size=45%> </size>";
+    private const string OpenQuote = "\u201C";
+    private const string CloseQuote = "\u201D";
+
+    private bool AppendContradictions(StringBuilder text, StoryCase storyCase)
     {
         bool found = false;
+        string quoteColor = ColorUtility.ToHtmlStringRGB(summaryColor);
         foreach (DocumentData document in storyCase.AllDocuments())
         {
             foreach (Section section in document.GetSections())
@@ -84,17 +94,41 @@ public class ResultRowView : MonoBehaviour
                     continue;
                 }
 
+                bool firstRule = true;
                 foreach (RuleData rule in section.ContradictedRules)
                 {
-                    if (rule != null)
+                    if (rule == null)
                     {
-                        found = true;
-                        text.AppendLine($"• {document.DescribeLocation(section)}: \"{section.Text}\" contradicts \"{rule.Text}\"");
+                        continue;
                     }
+
+                    if (found && firstRule)
+                    {
+                        text.AppendLine(GapBetweenProblems);
+                    }
+
+                    string lead = firstRule ? $"{document.DescribeLocation(section)} breaks:" : "and:";
+                    text.AppendLine($"<b>{lead}</b> {rule.Text}");
+                    firstRule = false;
+                    found = true;
+                }
+
+                if (!firstRule && !string.IsNullOrWhiteSpace(section.Text))
+                {
+                    text.AppendLine($"<indent={QuoteIndent}><size={QuoteSize}><i><color=#{quoteColor}>"
+                        + $"{Quoted(section.Text)}</color></i></size></indent>");
                 }
             }
         }
 
         return found;
+    }
+
+    // Story text that opens with its own quote (e.g. a quoted speaker) would end up with doubled marks, so leave it as is.
+    private static string Quoted(string sectionText)
+    {
+        string trimmed = sectionText.Trim();
+        bool opensWithQuote = trimmed.StartsWith("\"") || trimmed.StartsWith(OpenQuote);
+        return opensWithQuote ? trimmed : OpenQuote + trimmed + CloseQuote;
     }
 }

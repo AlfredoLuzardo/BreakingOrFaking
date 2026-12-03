@@ -1,6 +1,9 @@
+using System.Collections.Generic;
+using System.Linq;
 using System.Text;
 using TMPro;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 public class ResultsScreen : MonoBehaviour
@@ -16,6 +19,8 @@ public class ResultsScreen : MonoBehaviour
     [SerializeField] private Button nextDayButton;
     [SerializeField] private Button playAgainButton;
     [SerializeField] private string briefingSceneName = "Briefing";
+    [Tooltip("List the stories the player got wrong at the top, so the mistakes are the first thing they review.")]
+    [SerializeField] private bool listMistakesFirst = true;
 
     private void Start()
     {
@@ -33,7 +38,11 @@ public class ResultsScreen : MonoBehaviour
             scoreText.text += $"    Undecided: {GameSession.UndecidedCount}";
         }
 
-        foreach (DecisionRecord decision in GameSession.Decisions)
+        // OrderBy is stable, so stories keep their desk order within the wrong and right groups.
+        IEnumerable<DecisionRecord> decisions = listMistakesFirst
+            ? GameSession.Decisions.OrderBy(decision => decision.IsCorrect)
+            : GameSession.Decisions;
+        foreach (DecisionRecord decision in decisions)
         {
             ResultRowView row = Instantiate(rowPrefab, rowContainer);
             row.Setup(decision);
@@ -42,6 +51,16 @@ public class ResultsScreen : MonoBehaviour
         nextDayButton.gameObject.SetActive(!isLastDay);
         nextDayButton.onClick.AddListener(NextDay);
         playAgainButton.onClick.AddListener(PlayAgain);
+        SelectDefaultButton(isLastDay ? playAgainButton : nextDayButton);
+    }
+
+    // Lets Enter / Space (or a gamepad's submit button) continue without reaching for the mouse.
+    private static void SelectDefaultButton(Button button)
+    {
+        if (EventSystem.current != null)
+        {
+            EventSystem.current.SetSelectedGameObject(button.gameObject);
+        }
     }
 
     // Lists where the day's points came from, with the points in a second column.
