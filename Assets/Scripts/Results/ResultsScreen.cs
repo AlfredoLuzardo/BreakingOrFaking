@@ -17,6 +17,7 @@ public class ResultsScreen : MonoBehaviour
     [SerializeField] private Transform rowContainer;
     [SerializeField] private ResultRowView rowPrefab;
     [SerializeField] private Button nextDayButton;
+    [SerializeField] private Button playAgainButton;
     [SerializeField] private string briefingSceneName = "Briefing";
     [Tooltip("List the stories the player got wrong at the top, so the mistakes are the first thing they review.")]
     [SerializeField] private bool listMistakesFirst = true;
@@ -49,10 +50,8 @@ public class ResultsScreen : MonoBehaviour
 
         nextDayButton.gameObject.SetActive(!isLastDay);
         nextDayButton.onClick.AddListener(NextDay);
-        if (!isLastDay)
-        {
-            SelectDefaultButton(nextDayButton);
-        }
+        playAgainButton.onClick.AddListener(PlayAgain);
+        SelectDefaultButton(isLastDay ? playAgainButton : nextDayButton);
     }
 
     // Lets Enter / Space (or a gamepad's submit button) continue without reaching for the mouse.
@@ -99,6 +98,12 @@ public class ResultsScreen : MonoBehaviour
     private void NextDay()
     {
         GameSession.AdvanceToNextDay();
+        SceneTransition.LoadScene(briefingSceneName, $"DAY {GameSession.DayIndex + 1}");
+    }
+
+    private void PlayAgain()
+    {
+        GameSession.StartNewGame();
         SceneTransition.LoadScene(briefingSceneName, $"DAY {GameSession.DayIndex + 1}");
     }
 }
