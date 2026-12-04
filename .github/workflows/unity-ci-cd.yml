@@ -31,7 +31,8 @@ jobs:
 
       - name: Run Edit Mode tests
         id: tests
-        uses: game-ci/unity-test-runner@v4
+        # Keep account-based Personal activation while GameCI #336 is unresolved.
+        uses: game-ci/unity-test-runner@v4.3.2
         env:
           UNITY_LICENSE: ${{ secrets[format('UNITY_LICENSE{0}', env.UNITY_SECRET_SUFFIX)] }}
           UNITY_SERIAL: ${{ secrets[format('UNITY_SERIAL{0}', env.UNITY_SECRET_SUFFIX)] }}
@@ -58,7 +59,7 @@ jobs:
           persist-credentials: false
 
       - name: Build Unity player
-        uses: game-ci/unity-builder@v4
+        uses: game-ci/unity-builder@v4.8.2
         env:
           UNITY_LICENSE: ${{ secrets[format('UNITY_LICENSE{0}', env.UNITY_SECRET_SUFFIX)] }}
           UNITY_SERIAL: ${{ secrets[format('UNITY_SERIAL{0}', env.UNITY_SECRET_SUFFIX)] }}
