@@ -1,0 +1,108 @@
+name: Unity CI/CD
+
+on:
+  pull_request:
+    branches: [dev, main]
+  push:
+    branches: [cicdtuantest, dev, main]
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  UNITY_SECRET_SUFFIX: ${{ (github.head_ref || github.ref_name) == 'cicdtuantest' && '_T' || '' }}
+
+concurrency:
+  group: unity-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref_type != 'tag' }}
+
+jobs:
+  test:
+    name: Unity Edit Mode tests
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Run Edit Mode tests
+        id: tests
+        uses: game-ci/unity-test-runner@v4
+        env:
+          UNITY_LICENSE: ${{ secrets[format('UNITY_LICENSE{0}', env.UNITY_SECRET_SUFFIX)] }}
+          UNITY_SERIAL: ${{ secrets[format('UNITY_SERIAL{0}', env.UNITY_SECRET_SUFFIX)] }}
+          UNITY_EMAIL: ${{ secrets[format('UNITY_EMAIL{0}', env.UNITY_SECRET_SUFFIX)] }}
+          UNITY_PASSWORD: ${{ secrets[format('UNITY_PASSWORD{0}', env.UNITY_SECRET_SUFFIX)] }}
+        with:
+          testMode: editmode
+
+      - name: Upload test results
+        if: always() && steps.tests.outputs.artifactsPath != ''
+        uses: actions/upload-artifact@v7
+        with:
+          name: unity-editmode-results
+          path: ${{ steps.tests.outputs.artifactsPath }}
+
+  build:
+    name: Build Windows x64
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Build Unity player
+        uses: game-ci/unity-builder@v4
+        env:
+          UNITY_LICENSE: ${{ secrets[format('UNITY_LICENSE{0}', env.UNITY_SECRET_SUFFIX)] }}
+          UNITY_SERIAL: ${{ secrets[format('UNITY_SERIAL{0}', env.UNITY_SECRET_SUFFIX)] }}
+          UNITY_EMAIL: ${{ secrets[format('UNITY_EMAIL{0}', env.UNITY_SECRET_SUFFIX)] }}
+          UNITY_PASSWORD: ${{ secrets[format('UNITY_PASSWORD{0}', env.UNITY_SECRET_SUFFIX)] }}
+        with:
+          targetPlatform: StandaloneWindows64
+          buildsPath: ci-build
+          buildName: BreakingOrFaking
+          versioning: None
+
+      - name: Package Windows player
+        shell: bash
+        run: |
+          player=$(find ci-build/StandaloneWindows64 -type f -name BreakingOrFaking.exe -print -quit)
+          test -n "$player"
+          output_dir=$(dirname "$player")
+          test -d "$output_dir/BreakingOrFaking_Data"
+          test -f "$output_dir/UnityPlayer.dll"
+          cd "$output_dir"
+          zip -q -r "$GITHUB_WORKSPACE/BreakingOrFaking-Windows-x64.zip" . -x '*_DoNotShip/*'
+
+      - name: Upload Windows ZIP
+        uses: actions/upload-artifact@v7
+        with:
+          path: BreakingOrFaking-Windows-x64.zip
+          archive: false
+          if-no-files-found: error
+
+  release:
+    name: Publish GitHub release
+    if: github.event_name == 'push' && github.ref_type == 'tag'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Download verified Windows ZIP
+        uses: actions/download-artifact@v8
+        with:
+          name: BreakingOrFaking-Windows-x64.zip
+
+      - name: Publish Windows ZIP
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ github.ref_name }}
+        run: gh release create --repo "$GITHUB_REPOSITORY" --verify-tag --generate-notes -- "$RELEASE_TAG" BreakingOrFaking-Windows-x64.zip

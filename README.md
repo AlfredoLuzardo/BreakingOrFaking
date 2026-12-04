@@ -76,6 +76,21 @@ Open **Window → General → Test Runner**, select **EditMode**, then choose **
 
 For a quick manual check, start Day 1, check a claim against a rule, and stamp the five articles. Select **End Day** and confirm the decision rows and score breakdown appear. Select **Next Day** and confirm that Day 2 opens. To verify the timeout path, let a shift expire with a story still on the desk and check the undecided count on the results screen.
 
+## CI/CD on GitHub
+
+The GitHub Actions workflow runs Unity Edit Mode tests before building a Windows x64 player. The run page contains the Edit Mode report and the Windows ZIP under **Artifacts**. Pushes to `dev`, `main`, or the CI setup branch `cicdtuantest` trigger the workflow, as do pull requests from within this repository into `dev` or `main`. [Workflow configuration](.github/workflows/unity-ci-cd.yml)
+
+Add your Unity credentials in **Settings → Secrets and variables → Actions**. Use one Unity account for all secrets in each set.
+
+| Workflow source | Email and password secrets | License secret |
+| --- | --- | --- |
+| Pushes or pull requests from `cicdtuantest` | `UNITY_EMAIL_T`, `UNITY_PASSWORD_T` | `UNITY_SERIAL_T` for a serial key or `UNITY_LICENSE_T` for a Personal license file |
+| Other branches and release tags | `UNITY_EMAIL`, `UNITY_PASSWORD` | `UNITY_SERIAL` for a serial key or `UNITY_LICENSE` for a Personal license file |
+
+Follow the activation instructions for your license type. [GameCI activation guide](https://game.ci/docs/github/activation/)
+
+To publish a Windows ZIP under **Releases**, push a `v`-prefixed tag such as `v1.0.0` on a commit that contains the workflow. GitHub publishes the ZIP after that tag's tests and build pass.
+
 ## Adding a story
 
 1. In the Unity Project window, use **Create → Breaking or Faking** to create an article and any evidence assets.
