@@ -19,6 +19,9 @@ MonoBehaviour:
       text: "Survey findings"
       contradictedRules: []
     - style: 2
+      text: "The proposed bus route would connect Westbank to the downtown transit exchange."
+      contradictedRules: []
+    - style: 2
       text: "Of 200 residents surveyed, 60 supported the proposed route. The report describes this as 80 percent support."
       contradictedRules:
       - {fileID: 11400000, guid: 43aa17fd071d9314b85104a320460df7, type: 2}

@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 81a65e015ce24ab2bb7cbfd70d3795c2, type: 3}
+  m_Name: ToolLibraryWeekendLoan
+  m_EditorClassIdentifier: Assembly-CSharp::ArticleData
+  date: "11092026"
+  title: 'Eastbank Tool Library Extends Weekend Loans'
+  arrangement: {fileID: 0}
+  pages:
+  - arrangement: {fileID: 0}
+    description:
+    - style: 1
+      region: 0
+      text: 'Report'
+      contradictedRules: []
+    - style: 2
+      region: 0
+      text: 'The Eastbank Tool Library''s lending notice says tools picked up on Saturday are due the following Saturday.
+        The library lends equipment for home and garden projects.'
+      contradictedRules: []
+    - style: 1
+      region: 0
+      text: 'Reference'
+      contradictedRules: []
+    - style: 2
+      region: 0
+      text: 'Eastbank Tool Library, weekend lending notice. https://eastbank-tools.example/weekend-loans'
+      contradictedRules: []
+    - style: 2
+      region: 0
+      text: 'Saturday pickups can be kept for seven days. Borrowers can return tools any time during opening hours the following Saturday.'
+      contradictedRules: []
+    images: []
+  author: []

@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 81a65e015ce24ab2bb7cbfd70d3795c2, type: 3}
+  m_Name: CommunityCentrePasses
+  m_EditorClassIdentifier: Assembly-CSharp::ArticleData
+  date: "11122026"
+  title: 'Northgate Community Centre Adds Five-Visit Pass'
+  arrangement: {fileID: 0}
+  pages:
+  - arrangement: {fileID: 0}
+    description:
+    - style: 1
+      region: 0
+      text: 'Report'
+      contradictedRules: []
+    - style: 2
+      region: 0
+      text: 'Northgate Community Centre''s fee sheet lists a five-visit pass for $20. A single visit costs $5, so the pass saves $5 over five separate visits.
+        Visitors can use the pass for drop-in sports and fitness sessions.'
+      contradictedRules: []
+    - style: 1
+      region: 0
+      text: 'Reference'
+      contradictedRules: []
+    - style: 2
+      region: 0
+      text: 'Northgate Community Centre, drop-in activity fees. https://northgate-centre.example/drop-in-fees'
+      contradictedRules: []
+    - style: 2
+      region: 0
+      text: 'Single drop-in: $5. Five-visit pass: $20.'
+      contradictedRules: []
+    images: []
+  author: []

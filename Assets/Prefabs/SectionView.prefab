@@ -68,8 +68,8 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 0}
-  m_Type: 0
+  m_Sprite: {fileID: 21300000, guid: a4ac53e94461a7b4cba405762a41df94, type: 3}
+  m_Type: 2
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 4
@@ -118,12 +118,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SectionView
   background: {fileID: 5413301784529922724}
   normalColor: {r: 1, g: 1, b: 1, a: 0}
-  hoverColor: {r: 1, g: 0.93, b: 0.55, a: 0.5}
+  hoverColor: {r: 1, g: 0.9294118, b: 0.54901963, a: 1}
   selectedColor: {r: 1, g: 0.82, b: 0.2, a: 0.9}
   label: {fileID: 6100006249442012871}
-  titleFontSize: 44
-  headerFontSize: 32
+  titleFontSize: 68
+  headerFontSize: 54
   bodyFontSize: 26
+  titleFont: {fileID: 11400000, guid: 8622e343822241b4288392a3e88502aa, type: 2}
+  headerFont: {fileID: 11400000, guid: 5560e332e970fc847ba0d27e2f089d9e, type: 2}
 --- !u!1 &5958934840434963376
 GameObject:
   m_ObjectHideFlags: 0

@@ -1,0 +1,45 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 81a65e015ce24ab2bb7cbfd70d3795c2, type: 3}
+  m_Name: WeekendBusTrial
+  m_EditorClassIdentifier: Assembly-CSharp::ArticleData
+  date: "11122026"
+  title: 'Transit Board Approves Weekend Bus Trial'
+  arrangement: {fileID: 0}
+  pages:
+  - arrangement: {fileID: 0}
+    description:
+    - style: 1
+      region: 0
+      text: 'Report'
+      contradictedRules: []
+    - style: 2
+      region: 0
+      text: 'According to BBC News, the transit board voted to run a weekend bus trial.
+        The trial would add Saturday and Sunday service on the Northgate route for four weeks.'
+      contradictedRules: []
+    images: []
+  - arrangement: {fileID: 0}
+    description:
+    - style: 1
+      region: 0
+      text: 'Reference'
+      contradictedRules: []
+    - style: 2
+      region: 0
+      text: |-
+        Our Impact
+        https://www.rbc.com/community-social-impact/
+      contradictedRules:
+      - {fileID: 11400000, guid: 80c77a62c49244a5a2db2f89dab6a037, type: 2}
+    images: []
+  author: []

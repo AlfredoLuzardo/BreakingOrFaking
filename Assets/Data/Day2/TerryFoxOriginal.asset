@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 94f90222588047a29fcec5caf31fb4e5, type: 3}
+  m_Name: TerryFoxOriginal
+  m_EditorClassIdentifier: Assembly-CSharp::PhotographData
+  date: '07121980'
+  photo: {fileID: 21300000, guid: b2a82695b16ccd03ccdb88b0bb996ff0, type: 3}
+  printMaterial: {fileID: 2100000, guid: 311df53046d7494d95f417bcb163ac3f, type: 2}
+  caption:
+    style: 2
+    region: 0
+    text: 'Terry Fox on Bloor Street in Toronto'
+    contradictedRules: []
+  credit:
+    style: 2
+    region: 0
+    text: 'Photograph: Jeremy Gilbert'
+    contradictedRules: []
+  inspectionArea:
+    serializedVersion: 2
+    x: 0.419
+    y: 0.199
+    width: 0.366
+    height: 0.205
+  inspectionDetail:
+    style: 2
+    region: 0
+    text: 'The shirt carries the Marathon of Hope lettering around a Canadian emblem. It matches the draft’s description.'
+    contradictedRules: []

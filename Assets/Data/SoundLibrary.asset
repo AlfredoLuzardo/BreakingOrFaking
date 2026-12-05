@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 60f82209d56b44748be0c90db01e1765, type: 3}
+  m_Name: SoundLibrary
+  m_EditorClassIdentifier: Assembly-CSharp::SoundLibrary
+  pageTurns:
+  - {fileID: 8300000, guid: 26548442a78b6e34ab96911a55d75cfb, type: 3}
+  - {fileID: 8300000, guid: 4d6128eaa589481489dce3365d41c476, type: 3}
+  - {fileID: 8300000, guid: 2dc0146ec08e64c4b9101f1c85d681f5, type: 3}
+  bookOpen: {fileID: 8300000, guid: 65d36e70c5a672447a1a1223ea1e8420, type: 3}
+  bookClose: {fileID: 8300000, guid: 1fbece39ead5fe845821e60e81e46623, type: 3}
+  contradictionFound: {fileID: 8300000, guid: 93f709ce19c18d54d856cb01c650487b, type: 3}
+  noContradiction: {fileID: 8300000, guid: 612298f9cd02a8a47a449cc964ed7ada, type: 3}
+  buttonClick: {fileID: 8300000, guid: 07a841c9294d2014397c77a8ab12aa8d, type: 3}

@@ -1,0 +1,48 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 81a65e015ce24ab2bb7cbfd70d3795c2, type: 3}
+  m_Name: BikeLane
+  m_EditorClassIdentifier: Assembly-CSharp::ArticleData
+  date: 11052026
+  title: Canal Street Bike Lane Nears Completion
+  arrangement: {fileID: 0}
+  pages:
+  - arrangement: {fileID: 0}
+    description:
+    - style: 1
+      region: 0
+      text: Construction update
+      contradictedRules: []
+    - style: 2
+      region: 0
+      text: The lane will connect the canal path to the downtown bike network.
+      contradictedRules: []
+    - style: 2
+      region: 0
+      text: Crews will finish the Canal Street bike lane on November 10, ten days
+        ahead of the original schedule.
+      contradictedRules:
+      - {fileID: 11400000, guid: 121be6b78ef3df14bbf7cd5de6115dcb, type: 2}
+    images: []
+  - arrangement: {fileID: 0}
+    description:
+    - style: 1
+      region: 0
+      text: City comment
+      contradictedRules: []
+    - style: 2
+      region: 0
+      text: '"The lane will be finished by November 20, as planned," said project
+        lead Tomas Reyes.'
+      contradictedRules: []
+    images: []
+  author: []

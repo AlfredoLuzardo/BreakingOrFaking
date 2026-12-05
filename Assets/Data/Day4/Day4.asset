@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5cab18934bd2a6b478004293f52f093b, type: 3}
+  m_Name: Day4
+  m_EditorClassIdentifier: Assembly-CSharp::DayData
+  dayNumber: 4
+  timeLimitSeconds: 0
+  briefing: 'Review five Vancouver photo submissions. Compare each headline with details in the photo, including signs, reflections, and what is visible in the background.'
+  cases:
+  - {fileID: 11400000, guid: a29cda7d743c731ba922f6244729d8e7, type: 2}
+  - {fileID: 11400000, guid: b2a9c44e4cf3b8cca188905b5fedc627, type: 2}
+  - {fileID: 11400000, guid: 3e12d22a765925e148989d3bc8ff3794, type: 2}
+  - {fileID: 11400000, guid: 799c577adf2a8fbece2e862d64a00e07, type: 2}
+  - {fileID: 11400000, guid: 6059e71e304e5512f4f4ab8f6d1d8057, type: 2}
+  rules:
+  - {fileID: 11400000, guid: 121be6b78ef3df14bbf7cd5de6115dcb, type: 2}
+  - {fileID: 11400000, guid: 43aa17fd071d9314b85104a320460df7, type: 2}
+  - {fileID: 11400000, guid: 709207dc2eed8954e91da835ad28cbd0, type: 2}
+  - {fileID: 11400000, guid: dec484def07e96ec5c30c87beb4077ad, type: 2}
+  conditions:
+  - {fileID: 11400000, guid: 292b3e4c02ab4a718e4eceaee9b6a254, type: 2}
+  - {fileID: 11400000, guid: 6296b1f3906b44f1b668c49bbd233f04, type: 2}
+  infoBook: {fileID: 11400000, guid: f1b1111534f1424b9d17de19929014f2, type: 2}

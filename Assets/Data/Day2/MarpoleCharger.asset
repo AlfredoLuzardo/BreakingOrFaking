@@ -1,0 +1,39 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 94f90222588047a29fcec5caf31fb4e5, type: 3}
+  m_Name: MarpoleCharger
+  m_EditorClassIdentifier: Assembly-CSharp::PhotographData
+  date: '11022026'
+  photo: {fileID: 21300000, guid: bac8e7bec0e756d789335611665b249e, type: 3}
+  printMaterial: {fileID: 0}
+  caption:
+    style: 2
+    region: 0
+    text: 'The new charging posts in Marpole'
+    contradictedRules: []
+  credit:
+    style: 2
+    region: 0
+    text: 'Submitted photo'
+    contradictedRules: []
+  inspectionArea:
+    serializedVersion: 2
+    x: 0.151
+    y: 0.45
+    width: 0.076
+    height: 0.109
+  inspectionDetail:
+    style: 2
+    region: 0
+    text: 'The third charger is tagged NOT IN SERVICE. Its handle is still tied to the mount, so at least one of the four is unavailable.'
+    contradictedRules:
+    - {fileID: 11400000, guid: dec484def07e96ec5c30c87beb4077ad, type: 2}

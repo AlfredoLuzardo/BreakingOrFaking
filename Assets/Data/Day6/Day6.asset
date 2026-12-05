@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5cab18934bd2a6b478004293f52f093b, type: 3}
+  m_Name: Day6
+  m_EditorClassIdentifier: Assembly-CSharp::DayData
+  dayNumber: 6
+  timeLimitSeconds: 0
+  briefing: 'Review three Vancouver photos and two local reports. Use the magnifier for photos and check the body of each report against its headline.'
+  cases:
+  - {fileID: 11400000, guid: b5b830169bff22ae35a5392647fe44a9, type: 2}
+  - {fileID: 11400000, guid: b3f5a7045fe295c03dab17af27d4c6cc, type: 2}
+  - {fileID: 11400000, guid: 0730be9358aac654ea1edcbf338d8c4e, type: 2}
+  - {fileID: 11400000, guid: 1937c09dc52950ea4eb38bd30e10c26a, type: 2}
+  - {fileID: 11400000, guid: 1def3d78c079f32459b4059ff38427c4, type: 2}
+  rules:
+  - {fileID: 11400000, guid: 121be6b78ef3df14bbf7cd5de6115dcb, type: 2}
+  - {fileID: 11400000, guid: 43aa17fd071d9314b85104a320460df7, type: 2}
+  - {fileID: 11400000, guid: 709207dc2eed8954e91da835ad28cbd0, type: 2}
+  - {fileID: 11400000, guid: 58da07884ea93264db203735909ff00e, type: 2}
+  - {fileID: 11400000, guid: dec484def07e96ec5c30c87beb4077ad, type: 2}
+  conditions:
+  - {fileID: 11400000, guid: 8d91a71463dc49878c4dac34a531b830, type: 2}
+  - {fileID: 11400000, guid: 6456936efb274eac8e1a12c8f67390cd, type: 2}
+  - {fileID: 11400000, guid: 6296b1f3906b44f1b668c49bbd233f04, type: 2}
+  infoBook: {fileID: 11400000, guid: 71966163a77e4283bfcee52b266c0115, type: 2}

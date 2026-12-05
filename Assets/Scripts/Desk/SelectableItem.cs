@@ -12,6 +12,7 @@ public abstract class SelectableItem : MonoBehaviour, IPointerEnterHandler, IPoi
 
     private bool isHovered;
     private bool isSelected;
+    private bool hoverHighlightEnabled = true;
 
     public event Action Clicked;
 
@@ -20,6 +21,19 @@ public abstract class SelectableItem : MonoBehaviour, IPointerEnterHandler, IPoi
     public void SetSelected(bool selected)
     {
         isSelected = selected;
+        UpdateColor();
+    }
+
+    protected void SetHighlightAlpha(float hoverAlpha, float selectionAlpha)
+    {
+        hoverColor.a = hoverAlpha;
+        selectedColor.a = selectionAlpha;
+        UpdateColor();
+    }
+
+    public void SetHoverHighlightEnabled(bool enabled)
+    {
+        hoverHighlightEnabled = enabled;
         UpdateColor();
     }
 
@@ -51,7 +65,7 @@ public abstract class SelectableItem : MonoBehaviour, IPointerEnterHandler, IPoi
         {
             background.color = selectedColor;
         }
-        else if (isHovered)
+        else if (isHovered && hoverHighlightEnabled)
         {
             background.color = hoverColor;
         }

@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5cab18934bd2a6b478004293f52f093b, type: 3}
+  m_Name: Day2
+  m_EditorClassIdentifier: Assembly-CSharp::DayData
+  dayNumber: 2
+  timeLimitSeconds: 600
+  briefing: 'Review five archive stories. Use the magnifier to inspect each photo. Click any detail that contradicts the headline and check it against the rulebook. Daily Facts has background on the archive prints.'
+  cases:
+  - {fileID: 11400000, guid: 640d3932fe395a2a00de4aa2e020287a, type: 2}
+  - {fileID: 11400000, guid: 2ff1bd23d25edf7711532ed6a03fd8a3, type: 2}
+  - {fileID: 11400000, guid: 3cc7cb18704846b874fa78fc38cab7df, type: 2}
+  - {fileID: 11400000, guid: 5b9ef5129379bc8d08f347b277a7bd4c, type: 2}
+  - {fileID: 11400000, guid: def511ee26239056f36f3585250c5704, type: 2}
+  rules:
+  - {fileID: 11400000, guid: 121be6b78ef3df14bbf7cd5de6115dcb, type: 2}
+  - {fileID: 11400000, guid: 43aa17fd071d9314b85104a320460df7, type: 2}
+  - {fileID: 11400000, guid: b0a61e7391a5a9043bdc844b05b34c60, type: 2}
+  - {fileID: 11400000, guid: 709207dc2eed8954e91da835ad28cbd0, type: 2}
+  - {fileID: 11400000, guid: dec484def07e96ec5c30c87beb4077ad, type: 2}
+  conditions:
+  - {fileID: 11400000, guid: 6296b1f3906b44f1b668c49bbd233f04, type: 2}
+  - {fileID: 11400000, guid: 8d91a71463dc49878c4dac34a531b830, type: 2}
+  - {fileID: 11400000, guid: 6456936efb274eac8e1a12c8f67390cd, type: 2}
+  infoBook: {fileID: 11400000, guid: 378ef7fe647ad5949ab8526f191cb151, type: 2}
