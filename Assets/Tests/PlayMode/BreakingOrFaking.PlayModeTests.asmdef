@@ -1,0 +1,10 @@
+{
+    "name": "BreakingOrFaking.PlayModeTests",
+    "references": [
+        "UnityEngine.UI",
+        "Unity.TextMeshPro"
+    ],
+    "optionalUnityReferences": [
+        "TestAssemblies"
+    ]
+}

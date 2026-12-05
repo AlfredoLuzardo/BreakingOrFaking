@@ -74,6 +74,8 @@ To produce a fresh Windows build, open **File → Build Profiles**, select the W
 
 Open **Window → General → Test Runner**, select **EditMode**, then choose **Run All**. The test suite covers campaign progression and rule changes, document parsing and rule links, verdict correctness, story cases, and score tracking. [Test sources](Assets/Tests/Editor/)
 
+In the same window, select **PlayMode** and choose **Run All** to verify the Day 1 gameplay loop through the Day 2 briefing. The CI test job runs both test modes with `testMode: all`. [Functional test source](Assets/Tests/PlayMode/DayOneWorkflowTests.cs) · [CI workflow](.github/workflows/ci.yml)
+
 For a quick manual check, start Day 1, check a claim against a rule, and stamp the five articles. Select **End Day** and confirm the decision rows and score breakdown appear. Select **Next Day** and confirm that Day 2 opens. To verify the timeout path, let a shift expire with a story still on the desk and check the undecided count on the results screen.
 
 ## Adding a story
