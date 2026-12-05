@@ -84,8 +84,8 @@ Add your Unity credentials in **Settings → Secrets and variables → Actions**
 
 | Workflow source | Email and password secrets | License secret |
 | --- | --- | --- |
-| Pushes or pull requests from `cicdtuantest` | `UNITY_EMAIL_T`, `UNITY_PASSWORD_T` | `UNITY_SERIAL_T` for a serial key or `UNITY_LICENSE_T` for a Personal license file |
-| Other branches and release tags | `UNITY_EMAIL`, `UNITY_PASSWORD` | `UNITY_SERIAL` for a serial key or `UNITY_LICENSE` for a Personal license file |
+| Pushes or pull requests from `cicdtuantest` | `UNITY_EMAIL_T`, `UNITY_PASSWORD_T` | Personal seat acquired through the Unity account |
+| Other branches and release tags | `UNITY_EMAIL`, `UNITY_PASSWORD` | Optional `UNITY_SERIAL` for a paid serial or `UNITY_LICENSE` for a supported offline license file |
 
 Follow the activation instructions for your license type. [GameCI activation guide](https://game.ci/docs/github/activation/)
 

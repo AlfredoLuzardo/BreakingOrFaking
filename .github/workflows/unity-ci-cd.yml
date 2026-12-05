@@ -31,14 +31,15 @@ jobs:
 
       - name: Run Edit Mode tests
         id: tests
-        # Keep account-based Personal activation while GameCI #336 is unresolved.
-        uses: game-ci/unity-test-runner@v4.3.2
+        uses: game-ci/unity-test-runner@v4.4.0
         env:
-          UNITY_LICENSE: ${{ secrets[format('UNITY_LICENSE{0}', env.UNITY_SECRET_SUFFIX)] }}
-          UNITY_SERIAL: ${{ secrets[format('UNITY_SERIAL{0}', env.UNITY_SECRET_SUFFIX)] }}
+          # GameCI selects Personal account activation when both fields are empty.
+          UNITY_LICENSE: ${{ env.UNITY_SECRET_SUFFIX != '_T' && secrets.UNITY_LICENSE || '' }}
+          UNITY_SERIAL: ${{ env.UNITY_SECRET_SUFFIX != '_T' && secrets.UNITY_SERIAL || '' }}
           UNITY_EMAIL: ${{ secrets[format('UNITY_EMAIL{0}', env.UNITY_SECRET_SUFFIX)] }}
           UNITY_PASSWORD: ${{ secrets[format('UNITY_PASSWORD{0}', env.UNITY_SECRET_SUFFIX)] }}
         with:
+          cliVersion: v0.1.77
           testMode: editmode
 
       - name: Upload test results
@@ -59,13 +60,14 @@ jobs:
           persist-credentials: false
 
       - name: Build Unity player
-        uses: game-ci/unity-builder@v4.8.2
+        uses: game-ci/unity-builder@v6.0.0
         env:
-          UNITY_LICENSE: ${{ secrets[format('UNITY_LICENSE{0}', env.UNITY_SECRET_SUFFIX)] }}
-          UNITY_SERIAL: ${{ secrets[format('UNITY_SERIAL{0}', env.UNITY_SECRET_SUFFIX)] }}
+          UNITY_LICENSE: ${{ env.UNITY_SECRET_SUFFIX != '_T' && secrets.UNITY_LICENSE || '' }}
+          UNITY_SERIAL: ${{ env.UNITY_SECRET_SUFFIX != '_T' && secrets.UNITY_SERIAL || '' }}
           UNITY_EMAIL: ${{ secrets[format('UNITY_EMAIL{0}', env.UNITY_SECRET_SUFFIX)] }}
           UNITY_PASSWORD: ${{ secrets[format('UNITY_PASSWORD{0}', env.UNITY_SECRET_SUFFIX)] }}
         with:
+          cliVersion: v0.1.77
           targetPlatform: StandaloneWindows64
           buildsPath: ci-build
           buildName: BreakingOrFaking
